@@ -185,8 +185,6 @@
   font-size: 0.95rem;
   box-shadow: 0 10px 30px -10px color-mix(in oklab, var(--cta) 60%, transparent);
   transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
-}
-@utility btn-cta {
   &:hover {
     transform: translateY(-2px);
     box-shadow: 0 20px 40px -15px color-mix(in oklab, var(--cta) 70%, transparent);
@@ -208,8 +206,6 @@
   background: color-mix(in oklab, white 8%, transparent);
   backdrop-filter: blur(10px);
   transition: all 0.25s ease;
-}
-@utility btn-outline-light {
   &:hover {
     background: white;
     color: var(--color-primary);
@@ -227,8 +223,6 @@
   color: var(--color-primary-foreground);
   font-weight: 600;
   transition: all 0.25s ease;
-}
-@utility btn-primary-solid {
   &:hover {
     filter: brightness(1.15);
     transform: translateY(-1px);
@@ -244,8 +238,6 @@
 
 @utility card-lift {
   transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
-}
-@utility card-lift {
   &:hover {
     transform: translateY(-6px);
     box-shadow: var(--shadow-luxe);
