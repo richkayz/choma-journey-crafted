@@ -75,16 +75,21 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         name: "description",
         content:
-          "Uganda's premier full-service travel company. Book flights, gorilla trekking safaris, airport transfers, visas & luxury holidays worldwide with Choma Travels.",
+          "Plan flights, gorilla trekking safaris, airport transfers, visas and worldwide holiday packages with Uganda's premier travel company.",
       },
       { name: "theme-color", content: "#0A2540" },
       { property: "og:site_name", content: "Choma Travels" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:title", content: "Choma Travels — Flights, Safaris & Luxury Holidays from Uganda" },
+      { name: "twitter:title", content: "Choma Travels — Flights, Safaris & Luxury Holidays from Uganda" },
+      { property: "og:description", content: "Plan flights, gorilla trekking safaris, airport transfers, visas and worldwide holiday packages with Uganda's premier travel company." },
+      { name: "twitter:description", content: "Plan flights, gorilla trekking safaris, airport transfers, visas and worldwide holiday packages with Uganda's premier travel company." },
+      { property: "og:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/jn6KUfJX5rhg5ygQn62p5jgsX7G3/social-images/social-1784308594755-WhatsApp_Image_2026-07-16_at_11.42.26_AM.webp" },
+      { name: "twitter:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/jn6KUfJX5rhg5ygQn62p5jgsX7G3/social-images/social-1784308594755-WhatsApp_Image_2026-07-16_at_11.42.26_AM.webp" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       {
         rel: "preconnect",

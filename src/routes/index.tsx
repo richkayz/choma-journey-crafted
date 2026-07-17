@@ -28,11 +28,11 @@ export const Route = createFileRoute("/")({
         content:
           "Plan flights, gorilla trekking safaris, airport transfers, visas and worldwide holiday packages with Uganda's premier travel company.",
       },
-      { property: "og:title", content: "Choma Travels — Travel Beyond Borders With Confidence" },
+      { property: "og:title", content: "Choma Travels — Flights, Safaris & Luxury Holidays from Uganda" },
       {
         property: "og:description",
         content:
-          "Uganda's premier full-service travel partner. Flights, safaris, airport transfers, visas and international holidays.",
+          "Plan flights, gorilla trekking safaris, airport transfers, visas and worldwide holiday packages with Uganda's premier travel company.",
       },
       { property: "og:url", content: "/" },
     ],
