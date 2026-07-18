@@ -6,6 +6,7 @@ import destDubai from "@/assets/dest-dubai.jpg";
 import destTurkey from "@/assets/dest-turkey.jpg";
 import destThailand from "@/assets/dest-thailand.jpg";
 import destKidepo from "@/assets/dest-kidepo.jpg";
+import destMalaysia from "@/assets/dest-malaysia.jpg";
 
 export type Destination = {
   slug: string;
