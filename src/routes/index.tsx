@@ -83,7 +83,7 @@ function Hero() {
             Licensed · IATA affiliated · 24/7 concierge
           </span>
           <h1 className="mt-6 font-display font-bold text-4xl sm:text-5xl md:text-6xl lg:text-7xl leading-[1.05] text-balance">
-            Travel Beyond Borders <span className="gold-text">With Confidence</span>
+            We Get <span className="gold-text">You There</span>
           </h1>
           <p className="mt-6 text-base md:text-lg text-white/85 max-w-xl leading-relaxed">
             Flights, safaris, airport transfers and international holiday packages — planned by

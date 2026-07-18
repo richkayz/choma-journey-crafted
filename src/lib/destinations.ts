@@ -6,6 +6,7 @@ import destDubai from "@/assets/dest-dubai.jpg";
 import destTurkey from "@/assets/dest-turkey.jpg";
 import destThailand from "@/assets/dest-thailand.jpg";
 import destKidepo from "@/assets/dest-kidepo.jpg";
+import destMalaysia from "@/assets/dest-malaysia.jpg";
 
 export type Destination = {
   slug: string;
@@ -104,6 +105,16 @@ export const DESTINATIONS: Destination[] = [
     duration: "8 days",
     fromPrice: "$2,340",
     image: destThailand,
+  },
+  {
+    slug: "malaysia",
+    name: "Malaysia",
+    region: "Asia",
+    category: "City",
+    tagline: "Kuala Lumpur skylines & rainforest escapes",
+    duration: "7 days",
+    fromPrice: "$2,180",
+    image: destMalaysia,
   },
 ];
 
