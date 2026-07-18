@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { Facebook, Instagram, Mail, MapPin, Phone, Twitter } from "lucide-react";
 import { SITE } from "@/lib/site";
+import chomaLogo from "@/assets/choma-logo.png.asset.json";
 
 const columns = [
   {
