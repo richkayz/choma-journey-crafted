@@ -85,7 +85,8 @@ function DestinationsPage() {
           }}
         />
         <div className="container-luxe relative">
-          <p className="text-xs md:text-sm uppercase tracking-[0.3em] text-gold font-semibold">
+          <Breadcrumbs tone="dark" items={[{ label: "Destinations" }]} />
+          <p className="mt-6 text-xs md:text-sm uppercase tracking-[0.3em] text-gold font-semibold">
             Where to next
           </p>
           <h1 className="mt-4 font-display font-bold text-4xl md:text-6xl leading-[1.05] max-w-3xl">

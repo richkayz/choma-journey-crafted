@@ -1,21 +1,58 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { SiteLayout } from "@/components/site/SiteLayout";
+import { Breadcrumbs, breadcrumbJsonLd } from "@/components/site/Breadcrumbs";
 import { SERVICES } from "@/lib/services";
+
+const BASE = "https://chomatravels.com";
+const URL = `${BASE}/services`;
+const TITLE = "Travel Services in Uganda — Flights, Airport Transfers, Visas & Safaris | Choma Travels";
+const DESC =
+  "Complete travel services from Kampala: international flight bookings, Entebbe airport transfers, visa assistance, travel insurance, hotel reservations, corporate travel and Uganda safaris.";
 
 export const Route = createFileRoute("/services")({
   head: () => ({
     meta: [
-      { title: "Services — Flights, Transfers, Visas & Safaris | Choma Travels" },
-      {
-        name: "description",
-        content:
-          "Complete travel services from Uganda: international flight bookings, airport transfers, visa assistance, travel insurance, hotel reservations, safaris and more.",
-      },
-      { property: "og:title", content: "Services | Choma Travels" },
-      { property: "og:url", content: "/services" },
+      { title: TITLE },
+      { name: "description", content: DESC },
+      { property: "og:title", content: TITLE },
+      { property: "og:description", content: DESC },
+      { property: "og:type", content: "website" },
+      { property: "og:url", content: URL },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: TITLE },
+      { name: "twitter:description", content: DESC },
     ],
-    links: [{ rel: "canonical", href: "/services" }],
+    links: [{ rel: "canonical", href: URL }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify(
+          breadcrumbJsonLd(BASE, [{ name: "Services", url: "/services" }]),
+        ),
+      },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "ItemList",
+          name: "Choma Travels services",
+          itemListElement: SERVICES.map((s, i) => ({
+            "@type": "ListItem",
+            position: i + 1,
+            item: {
+              "@type": "Service",
+              name: s.title,
+              description: s.description,
+              serviceType: s.short,
+              provider: { "@id": "https://chomatravels.com/#organization" },
+              areaServed: "Worldwide",
+              url: `${BASE}/services`,
+            },
+          })),
+        }),
+      },
+    ],
   }),
   component: ServicesPage,
 });
@@ -25,7 +62,8 @@ function ServicesPage() {
     <SiteLayout>
       <section className="pt-32 md:pt-40 pb-16 bg-primary text-primary-foreground">
         <div className="container-luxe">
-          <p className="text-xs uppercase tracking-[0.3em] text-gold font-semibold">
+          <Breadcrumbs tone="dark" items={[{ label: "Services" }]} />
+          <p className="mt-6 text-xs uppercase tracking-[0.3em] text-gold font-semibold">
             Everything you need
           </p>
           <h1 className="mt-4 font-display font-bold text-4xl md:text-6xl max-w-3xl leading-[1.05]">
@@ -47,7 +85,7 @@ function ServicesPage() {
             >
               <div className="flex items-start gap-5">
                 <div className="grid place-items-center w-14 h-14 rounded-2xl bg-gradient-to-br from-primary to-[oklch(0.35_0.08_258)] text-primary-foreground shrink-0">
-                  <s.icon className="w-6 h-6" />
+                  <s.icon className="w-6 h-6" aria-hidden="true" />
                 </div>
                 <div className="min-w-0">
                   <h2 className="font-display font-semibold text-xl text-primary">{s.title}</h2>
@@ -57,12 +95,17 @@ function ServicesPage() {
                   </p>
                   <ul className="mt-4 grid grid-cols-2 gap-2 text-sm text-foreground/85">
                     <li className="flex items-center gap-2">
-                      <CheckCircle2 className="w-4 h-4 text-gold" /> Expert consultant
+                      <CheckCircle2 className="w-4 h-4 text-gold" aria-hidden="true" /> Expert consultant
                     </li>
                     <li className="flex items-center gap-2">
-                      <CheckCircle2 className="w-4 h-4 text-gold" /> 24/7 support
+                      <CheckCircle2 className="w-4 h-4 text-gold" aria-hidden="true" /> 24/7 support
                     </li>
                   </ul>
+                  <div className="mt-5">
+                    <Link to="/contact" className="text-sm font-semibold text-cta hover:underline inline-flex items-center gap-1">
+                      Request a quote <ArrowRight className="w-3.5 h-3.5" />
+                    </Link>
+                  </div>
                 </div>
               </div>
             </article>
@@ -78,9 +121,14 @@ function ServicesPage() {
           <p className="mt-4 text-muted-foreground">
             Tell us what you're planning. We'll build a proposal within 24 hours.
           </p>
-          <Link to="/contact" className="btn-cta mt-8">
-            Request a Quote <ArrowRight className="w-4 h-4" />
-          </Link>
+          <div className="mt-8 flex flex-wrap justify-center gap-3">
+            <Link to="/contact" className="btn-cta">
+              Request a Quote <ArrowRight className="w-4 h-4" />
+            </Link>
+            <Link to="/destinations" className="btn-outline-light !text-primary !border-primary/30">
+              Browse destinations
+            </Link>
+          </div>
         </div>
       </section>
     </SiteLayout>
