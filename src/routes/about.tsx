@@ -1,22 +1,71 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Award, Globe2, HeartHandshake, ShieldCheck } from "lucide-react";
 import { SiteLayout } from "@/components/site/SiteLayout";
+import { Breadcrumbs, breadcrumbJsonLd } from "@/components/site/Breadcrumbs";
 import ceoAsset from "@/assets/ceo-lindah.asset.json";
 import edAsset from "@/assets/executive-director.asset.json";
+
+const BASE = "https://chomatravels.com";
+const URL = `${BASE}/about`;
+const TITLE = "About Choma Travels — Uganda's Trusted Travel Agency in Kampala";
+const DESC =
+  "Meet the team behind Choma Travels, a licensed Kampala-based travel agency delivering flights, gorilla trekking safaris, visas and worldwide holidays since day one.";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
-      { title: "About Choma Travels — Uganda's Trusted Travel Partner" },
-      {
-        name: "description",
-        content:
-          "Meet the team behind Choma Travels — a licensed Uganda-based travel company delivering luxury safaris, flights, and worldwide holidays.",
-      },
-      { property: "og:title", content: "About Choma Travels" },
-      { property: "og:url", content: "/about" },
+      { title: TITLE },
+      { name: "description", content: DESC },
+      { property: "og:title", content: TITLE },
+      { property: "og:description", content: DESC },
+      { property: "og:type", content: "website" },
+      { property: "og:url", content: URL },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: TITLE },
+      { name: "twitter:description", content: DESC },
     ],
-    links: [{ rel: "canonical", href: "/about" }],
+    links: [{ rel: "canonical", href: URL }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify(
+          breadcrumbJsonLd(BASE, [{ name: "About", url: "/about" }]),
+        ),
+      },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "AboutPage",
+          name: TITLE,
+          url: URL,
+          description: DESC,
+          mainEntity: { "@id": "https://chomatravels.com/#organization" },
+        }),
+      },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Person",
+              name: "Lindah",
+              jobTitle: "Chief Executive Officer",
+              worksFor: { "@id": "https://chomatravels.com/#organization" },
+              image: ceoAsset.url,
+            },
+            {
+              "@type": "Person",
+              name: "Executive Director",
+              jobTitle: "Executive Director",
+              worksFor: { "@id": "https://chomatravels.com/#organization" },
+              image: edAsset.url,
+            },
+          ],
+        }),
+      },
+    ],
   }),
   component: AboutPage,
 });
@@ -46,7 +95,8 @@ function AboutPage() {
     <SiteLayout>
       <section className="pt-32 md:pt-40 pb-16 bg-primary text-primary-foreground">
         <div className="container-luxe max-w-3xl">
-          <p className="text-xs uppercase tracking-[0.3em] text-gold font-semibold">About us</p>
+          <Breadcrumbs tone="dark" items={[{ label: "About" }]} />
+          <p className="mt-6 text-xs uppercase tracking-[0.3em] text-gold font-semibold">About us</p>
           <h1 className="mt-4 font-display font-bold text-4xl md:text-6xl leading-[1.05]">
             Kampala-born. <span className="gold-text">World-class in service.</span>
           </h1>
@@ -65,9 +115,9 @@ function AboutPage() {
           {values.map((v) => (
             <div key={v.title} className="rounded-3xl bg-card border border-border/70 p-6">
               <div className="grid place-items-center w-12 h-12 rounded-2xl bg-gold text-primary">
-                <v.icon className="w-5 h-5" />
+                <v.icon className="w-5 h-5" aria-hidden="true" />
               </div>
-              <h3 className="mt-5 font-display font-semibold text-primary">{v.title}</h3>
+              <h2 className="mt-5 font-display font-semibold text-primary text-lg">{v.title}</h2>
               <p className="mt-2 text-sm text-muted-foreground">{v.copy}</p>
             </div>
           ))}
@@ -91,8 +141,9 @@ function AboutPage() {
                 <div className="relative aspect-[4/5] overflow-hidden bg-secondary">
                   <img
                     src={p.img}
-                    alt={`${p.name}, ${p.role}`}
+                    alt={`${p.name} — ${p.role} at Choma Travels`}
                     loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-primary/80 via-transparent to-transparent" />
