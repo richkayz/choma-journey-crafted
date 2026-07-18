@@ -2,23 +2,59 @@ import { Link, createFileRoute } from "@tanstack/react-router";
 import { ArrowRight, MapPin, Search } from "lucide-react";
 import { useMemo, useState } from "react";
 import { SiteLayout } from "@/components/site/SiteLayout";
+import { Breadcrumbs, breadcrumbJsonLd } from "@/components/site/Breadcrumbs";
 import { DESTINATIONS } from "@/lib/destinations";
 
 const REGIONS = ["All", "Uganda", "Africa", "Middle East", "Asia", "Europe"] as const;
 
+const BASE = "https://chomatravels.com";
+const URL = `${BASE}/destinations`;
+const TITLE = "Travel Destinations — Uganda Safaris, Dubai, Zanzibar, Turkey, Thailand | Choma Travels";
+const DESC =
+  "Handpicked travel destinations from Uganda: gorilla trekking in Bwindi, Murchison Falls safaris, Dubai holidays, Zanzibar beaches, Turkey, Thailand & Malaysia packages.";
+
 export const Route = createFileRoute("/destinations")({
   head: () => ({
     meta: [
-      { title: "Destinations — Uganda Safaris & International Holidays | Choma Travels" },
-      {
-        name: "description",
-        content:
-          "Explore gorilla trekking in Bwindi, Murchison Falls safaris, Dubai, Zanzibar, Turkey, Thailand and more. Handpicked destinations by Choma Travels.",
-      },
-      { property: "og:title", content: "Destinations | Choma Travels" },
-      { property: "og:url", content: "/destinations" },
+      { title: TITLE },
+      { name: "description", content: DESC },
+      { property: "og:title", content: TITLE },
+      { property: "og:description", content: DESC },
+      { property: "og:type", content: "website" },
+      { property: "og:url", content: URL },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: TITLE },
+      { name: "twitter:description", content: DESC },
     ],
-    links: [{ rel: "canonical", href: "/destinations" }],
+    links: [{ rel: "canonical", href: URL }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify(
+          breadcrumbJsonLd(BASE, [{ name: "Destinations", url: "/destinations" }]),
+        ),
+      },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "ItemList",
+          name: "Choma Travels destinations",
+          itemListElement: DESTINATIONS.map((d, i) => ({
+            "@type": "ListItem",
+            position: i + 1,
+            item: {
+              "@type": "TouristDestination",
+              name: d.name,
+              description: d.tagline,
+              image: `${BASE}${d.image}`,
+              touristType: d.category,
+              url: `${BASE}/destinations`,
+            },
+          })),
+        }),
+      },
+    ],
   }),
   component: DestinationsPage,
 });
@@ -49,7 +85,8 @@ function DestinationsPage() {
           }}
         />
         <div className="container-luxe relative">
-          <p className="text-xs md:text-sm uppercase tracking-[0.3em] text-gold font-semibold">
+          <Breadcrumbs tone="dark" items={[{ label: "Destinations" }]} />
+          <p className="mt-6 text-xs md:text-sm uppercase tracking-[0.3em] text-gold font-semibold">
             Where to next
           </p>
           <h1 className="mt-4 font-display font-bold text-4xl md:text-6xl leading-[1.05] max-w-3xl">

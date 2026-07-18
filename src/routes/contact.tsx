@@ -1,34 +1,150 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Mail, MapPin, MessageCircle, Phone, Send } from "lucide-react";
 import { useState } from "react";
+import { z } from "zod";
 import { SiteLayout } from "@/components/site/SiteLayout";
+import { Breadcrumbs, breadcrumbJsonLd } from "@/components/site/Breadcrumbs";
 import { SITE } from "@/lib/site";
+
+const BASE = "https://chomatravels.com";
+const URL_SELF = `${BASE}/contact`;
+const TITLE = "Contact Choma Travels — Free Travel Quote in 24 Hours | Kampala, Uganda";
+const DESC =
+  "Get a personalised travel quote in under 24 hours. WhatsApp +256 783 933 461, call, or email info@chomatravels.com. Office at US Mall Kyanja, Kampala, Uganda.";
+
+const FAQS = [
+  {
+    q: "How quickly will I get a quote?",
+    a: "Every enquiry is answered by a real travel consultant within 24 hours — often within one hour during Kampala business hours (08:00–19:00 EAT).",
+  },
+  {
+    q: "Do you charge for quotes or consultations?",
+    a: "No. Quotes, itinerary design and travel advice are completely free and no-commitment.",
+  },
+  {
+    q: "How do I pay for my trip?",
+    a: "We accept bank transfers, mobile money (MTN, Airtel), Visa, Mastercard and USD cash at our office. A deposit secures the booking; the balance is due before departure.",
+  },
+  {
+    q: "Can I book flights only, without a package?",
+    a: "Absolutely. We book international and domestic flight tickets on 500+ airlines, with or without any other services.",
+  },
+];
+
+const schema = z.object({
+  name: z.string().trim().min(2, "Please enter your name").max(100),
+  email: z.string().trim().email("Enter a valid email").max(255),
+  phone: z.string().trim().min(6, "Enter a valid phone number").max(30),
+  destination: z.string().trim().max(120).optional().or(z.literal("")),
+  dates: z.string().trim().max(80).optional().or(z.literal("")),
+  pax: z.coerce.number().int().min(1).max(200).optional(),
+  services: z.string().trim().max(200).optional().or(z.literal("")),
+  message: z.string().trim().max(2000).optional().or(z.literal("")),
+  website: z.string().max(0).optional(), // honeypot
+});
+
+type FormValues = z.infer<typeof schema>;
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
-      { title: "Contact & Free Quote | Choma Travels" },
-      {
-        name: "description",
-        content:
-          "Get a personalised travel quote in under 24 hours. WhatsApp, call or email Choma Travels in Kampala, Uganda.",
-      },
-      { property: "og:title", content: "Contact Choma Travels" },
-      { property: "og:url", content: "/contact" },
+      { title: TITLE },
+      { name: "description", content: DESC },
+      { property: "og:title", content: TITLE },
+      { property: "og:description", content: DESC },
+      { property: "og:type", content: "website" },
+      { property: "og:url", content: URL_SELF },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: TITLE },
+      { name: "twitter:description", content: DESC },
     ],
-    links: [{ rel: "canonical", href: "/contact" }],
+    links: [{ rel: "canonical", href: URL_SELF }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify(
+          breadcrumbJsonLd(BASE, [{ name: "Contact", url: "/contact" }]),
+        ),
+      },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "ContactPage",
+          name: TITLE,
+          url: URL_SELF,
+          about: { "@id": "https://chomatravels.com/#organization" },
+        }),
+      },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: FAQS.map((f) => ({
+            "@type": "Question",
+            name: f.q,
+            acceptedAnswer: { "@type": "Answer", text: f.a },
+          })),
+        }),
+      },
+    ],
   }),
   component: ContactPage,
 });
 
+function buildMessage(v: FormValues) {
+  return [
+    "New travel enquiry from chomatravels.com",
+    "",
+    `Name: ${v.name}`,
+    `Email: ${v.email}`,
+    `Phone: ${v.phone}`,
+    v.destination ? `Destination: ${v.destination}` : null,
+    v.dates ? `Travel dates: ${v.dates}` : null,
+    v.pax ? `Travellers: ${v.pax}` : null,
+    v.services ? `Services: ${v.services}` : null,
+    v.message ? `\nMessage:\n${v.message}` : null,
+  ]
+    .filter(Boolean)
+    .join("\n");
+}
+
 function ContactPage() {
   const [sent, setSent] = useState(false);
+  const [errors, setErrors] = useState<Record<string, string>>({});
+
+  const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const fd = new FormData(e.currentTarget);
+    const raw = Object.fromEntries(fd.entries());
+    const parsed = schema.safeParse(raw);
+    if (!parsed.success) {
+      const errs: Record<string, string> = {};
+      for (const issue of parsed.error.issues) {
+        const key = issue.path[0]?.toString() ?? "form";
+        if (!errs[key]) errs[key] = issue.message;
+      }
+      setErrors(errs);
+      return;
+    }
+    setErrors({});
+    const body = buildMessage(parsed.data);
+    const wa = `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(body)}`;
+    const subject = `Travel enquiry from ${parsed.data.name}`;
+    const mailto = `mailto:${SITE.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    // Try to open WhatsApp first (new tab); fall back to email if the tab is blocked.
+    const opened = window.open(wa, "_blank", "noopener,noreferrer");
+    if (!opened) window.location.href = mailto;
+    setSent(true);
+  };
 
   return (
     <SiteLayout>
       <section className="pt-32 md:pt-40 pb-10 bg-primary text-primary-foreground">
         <div className="container-luxe max-w-3xl">
-          <p className="text-xs uppercase tracking-[0.3em] text-gold font-semibold">
+          <Breadcrumbs tone="dark" items={[{ label: "Contact" }]} />
+          <p className="mt-6 text-xs uppercase tracking-[0.3em] text-gold font-semibold">
             Let's plan your trip
           </p>
           <h1 className="mt-4 font-display font-bold text-4xl md:text-6xl leading-[1.05]">
@@ -44,56 +160,100 @@ function ContactPage() {
       <section className="py-16 md:py-24">
         <div className="container-luxe grid lg:grid-cols-[1.4fr_1fr] gap-10">
           <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              setSent(true);
-            }}
+            onSubmit={onSubmit}
+            noValidate
             className="rounded-3xl bg-card border border-border/70 p-6 md:p-10 shadow-[var(--shadow-card)]"
           >
             <h2 className="font-display font-semibold text-2xl text-primary">Request a quote</h2>
             <p className="text-sm text-muted-foreground mt-1">
-              No commitment — free advice from a real planner.
+              No commitment — free advice from a real planner. We'll deliver your enquiry to our
+              team on WhatsApp and email.
             </p>
+
+            {/* honeypot */}
+            <input
+              type="text"
+              name="website"
+              tabIndex={-1}
+              autoComplete="off"
+              className="absolute -left-[9999px] w-px h-px opacity-0"
+              aria-hidden="true"
+            />
 
             {sent ? (
               <div className="mt-8 rounded-2xl bg-secondary p-6 text-center">
                 <div className="grid place-items-center w-12 h-12 rounded-full bg-gold text-primary mx-auto">
-                  <Send className="w-5 h-5" />
+                  <Send className="w-5 h-5" aria-hidden="true" />
                 </div>
                 <h3 className="mt-4 font-display font-semibold text-lg text-primary">
                   Thank you — we've got your enquiry.
                 </h3>
                 <p className="mt-2 text-sm text-muted-foreground">
-                  A consultant will be in touch within 24 hours. For faster service, WhatsApp us.
+                  We opened WhatsApp so our team gets an instant notification. If it didn't open,
+                  please email {SITE.email} or call {SITE.phone}.
                 </p>
+                <div className="mt-5 flex flex-wrap justify-center gap-3">
+                  <a
+                    href={SITE.whatsappHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-cta"
+                  >
+                    <MessageCircle className="w-4 h-4" /> WhatsApp us
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() => setSent(false)}
+                    className="btn-outline-light !text-primary !border-primary/30"
+                  >
+                    Send another
+                  </button>
+                </div>
               </div>
             ) : (
               <div className="mt-8 grid gap-4">
-                <Field label="Full name" required>
-                  <input required type="text" name="name" className={inputCls} />
+                <Field label="Full name" required error={errors.name}>
+                  <input required type="text" name="name" className={inputCls} autoComplete="name" />
                 </Field>
                 <div className="grid md:grid-cols-2 gap-4">
-                  <Field label="Email" required>
-                    <input required type="email" name="email" className={inputCls} />
+                  <Field label="Email" required error={errors.email}>
+                    <input required type="email" name="email" className={inputCls} autoComplete="email" />
                   </Field>
-                  <Field label="Phone / WhatsApp" required>
-                    <input required type="tel" name="phone" className={inputCls} />
+                  <Field label="Phone / WhatsApp" required error={errors.phone}>
+                    <input required type="tel" name="phone" className={inputCls} autoComplete="tel" />
                   </Field>
                 </div>
                 <div className="grid md:grid-cols-2 gap-4">
-                  <Field label="Destination">
+                  <Field label="Destination" error={errors.destination}>
                     <input type="text" name="destination" placeholder="e.g. Bwindi, Dubai" className={inputCls} />
                   </Field>
-                  <Field label="Travellers">
-                    <input type="number" min={1} defaultValue={2} name="pax" className={inputCls} />
+                  <Field label="Travel dates" error={errors.dates}>
+                    <input type="text" name="dates" placeholder="e.g. 12–20 Aug" className={inputCls} />
                   </Field>
                 </div>
-                <Field label="Tell us about your trip">
+                <div className="grid md:grid-cols-2 gap-4">
+                  <Field label="Travellers" error={errors.pax}>
+                    <input type="number" min={1} defaultValue={2} name="pax" className={inputCls} />
+                  </Field>
+                  <Field label="Services needed" error={errors.services}>
+                    <input
+                      type="text"
+                      name="services"
+                      placeholder="Flights, safari, visa…"
+                      className={inputCls}
+                    />
+                  </Field>
+                </div>
+                <Field label="Tell us about your trip" error={errors.message}>
                   <textarea rows={4} name="message" className={inputCls} />
                 </Field>
                 <button type="submit" className="btn-cta mt-2 justify-self-start">
                   <Send className="w-4 h-4" /> Send enquiry
                 </button>
+                <p className="text-xs text-muted-foreground">
+                  On submit we open WhatsApp with your enquiry pre-filled and deliver it to our
+                  team. Prefer email? Write directly to {SITE.email}.
+                </p>
               </div>
             )}
           </form>
@@ -123,15 +283,38 @@ function ContactPage() {
             />
             <div className="rounded-3xl bg-card border border-border/70 p-6">
               <div className="grid place-items-center w-12 h-12 rounded-2xl bg-gold text-primary">
-                <MapPin className="w-5 h-5" />
+                <MapPin className="w-5 h-5" aria-hidden="true" />
               </div>
               <h3 className="mt-4 font-display font-semibold text-primary">Office</h3>
-              <p className="mt-1 text-sm text-muted-foreground">Kampala, Uganda</p>
+              <p className="mt-1 text-sm text-muted-foreground">{SITE.address}</p>
               <p className="mt-3 text-xs text-muted-foreground/80">
                 Mon–Sat · 08:00 – 19:00 EAT · 24/7 emergency line for active travellers.
               </p>
             </div>
           </aside>
+        </div>
+      </section>
+
+      <section className="py-16 md:py-24 bg-surface">
+        <div className="container-luxe max-w-3xl">
+          <p className="text-xs uppercase tracking-[0.3em] text-cta font-semibold">FAQ</p>
+          <h2 className="mt-3 font-display font-bold text-3xl md:text-4xl text-primary">
+            Frequently asked questions
+          </h2>
+          <div className="mt-8 space-y-4">
+            {FAQS.map((f) => (
+              <details
+                key={f.q}
+                className="group rounded-2xl border border-border/70 bg-card p-5 open:shadow-[var(--shadow-card)]"
+              >
+                <summary className="cursor-pointer font-display font-semibold text-primary marker:content-none flex justify-between items-center gap-4">
+                  {f.q}
+                  <span className="text-gold text-xl group-open:rotate-45 transition-transform">+</span>
+                </summary>
+                <p className="mt-3 text-sm text-muted-foreground leading-relaxed">{f.a}</p>
+              </details>
+            ))}
+          </div>
         </div>
       </section>
     </SiteLayout>
@@ -144,10 +327,12 @@ const inputCls =
 function Field({
   label,
   required,
+  error,
   children,
 }: {
   label: string;
   required?: boolean;
+  error?: string;
   children: React.ReactNode;
 }) {
   return (
@@ -156,6 +341,7 @@ function Field({
         {label} {required && <span className="text-cta">*</span>}
       </span>
       <div className="mt-1.5">{children}</div>
+      {error && <p className="mt-1 text-xs text-cta font-medium">{error}</p>}
     </label>
   );
 }
@@ -191,12 +377,12 @@ function ContactCard({
           highlight ? "bg-white/15" : "bg-secondary text-primary"
         }`}
       >
-        <Icon className="w-5 h-5" />
+        <Icon className="w-5 h-5" aria-hidden="true" />
       </div>
       <div className="min-w-0 flex-1">
-        <h4 className={`font-display font-semibold ${highlight ? "text-white" : "text-primary"}`}>
+        <h3 className={`font-display font-semibold ${highlight ? "text-white" : "text-primary"}`}>
           {title}
-        </h4>
+        </h3>
         <p className={`text-sm truncate ${highlight ? "text-white/75" : "text-muted-foreground"}`}>
           {subtitle}
         </p>
