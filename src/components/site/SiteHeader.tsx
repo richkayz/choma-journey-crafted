@@ -33,11 +33,11 @@ export function SiteHeader() {
         <Link to="/" className="flex items-center gap-2 group" aria-label="Choma Travels home">
           <span
             className={cn(
-              "grid place-items-center w-9 h-9 rounded-xl font-display font-bold text-sm transition-colors",
-              scrolled ? "bg-primary text-primary-foreground" : "bg-white/95 text-primary",
+              "grid place-items-center w-10 h-10 rounded-full overflow-hidden transition-colors",
+              scrolled ? "bg-white ring-1 ring-primary/10" : "bg-white/95",
             )}
           >
-            C
+            <img src={chomaLogo.url} alt="Choma Travels logo" className="w-full h-full object-contain" />
           </span>
           <span
             className={cn(
