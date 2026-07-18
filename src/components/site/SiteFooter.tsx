@@ -46,8 +46,8 @@ export function SiteFooter() {
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-5">
           <div className="lg:col-span-2">
             <Link to="/" className="flex items-center gap-2">
-              <span className="grid place-items-center w-10 h-10 rounded-xl bg-white text-primary font-display font-bold">
-                C
+              <span className="grid place-items-center w-11 h-11 rounded-full bg-white overflow-hidden">
+                <img src={chomaLogo.url} alt="Choma Travels logo" className="w-full h-full object-contain" />
               </span>
               <span className="font-display font-bold text-xl">
                 Choma <span className="gold-text">Travels</span>
