@@ -106,6 +106,16 @@ export const DESTINATIONS: Destination[] = [
     fromPrice: "$2,340",
     image: destThailand,
   },
+  {
+    slug: "malaysia",
+    name: "Malaysia",
+    region: "Asia",
+    category: "City",
+    tagline: "Kuala Lumpur skylines & rainforest escapes",
+    duration: "7 days",
+    fromPrice: "$2,180",
+    image: destMalaysia,
+  },
 ];
 
 export { heroGorilla };
