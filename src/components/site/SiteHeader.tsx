@@ -3,6 +3,7 @@ import { Menu, Phone, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { NAV_LINKS, SITE } from "@/lib/site";
 import { cn } from "@/lib/utils";
+import chomaLogo from "@/assets/choma-logo.png.asset.json";
 
 export function SiteHeader() {
   const [scrolled, setScrolled] = useState(false);
