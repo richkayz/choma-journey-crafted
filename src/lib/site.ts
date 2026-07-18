@@ -1,16 +1,19 @@
 export const SITE = {
   name: "Choma Travels",
-  tagline: "Travel Beyond Borders With Confidence",
+  tagline: "We Get You There",
   description:
-    "Uganda's premier full-service travel company. International & domestic flights, gorilla trekking safaris, airport transfers, visa assistance, and luxury holiday packages worldwide.",
-  phone: "+256 700 000 000",
-  phoneHref: "tel:+256700000000",
-  whatsapp: "256700000000",
+    "Uganda-based full-service travel company. International & domestic flights, gorilla trekking safaris, airport pickups, visa guidance, hotel reservations, tailor-made holidays, honeymoons, corporate & educational tours.",
+  phone: "+256 783 933 461",
+  phoneHref: "tel:+256783933461",
+  altPhone: "+256 758 404 204",
+  altPhoneHref: "tel:+256758404204",
+  whatsapp: "256783933461",
   whatsappHref:
-    "https://wa.me/256700000000?text=Hello%20Choma%20Travels%2C%20I%27d%20like%20to%20plan%20a%20trip.",
-  email: "hello@chomatravels.com",
-  emailHref: "mailto:hello@chomatravels.com",
-  address: "Kampala, Uganda",
+    "https://wa.me/256783933461?text=Hello%20Choma%20Travels%2C%20I%27d%20like%20to%20plan%20a%20trip.",
+  email: "info@chomatravels.com",
+  emailHref: "mailto:info@chomatravels.com",
+  address: "US Mall Kyanja, RM L2 17, Kampala, Uganda",
+  website: "www.chomatravels.com",
 } as const;
 
 export const NAV_LINKS = [
