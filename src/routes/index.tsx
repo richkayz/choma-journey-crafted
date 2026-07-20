@@ -245,7 +245,7 @@ function FeaturedDestinations() {
             align="left"
             eyebrow="Signature destinations"
             title={<>Places we know <span className="gold-text">by heart</span></>}
-            copy="Handpicked itineraries across Uganda, Africa and the world's most extraordinary places."
+            copy="Ticketed and organised trips to the world's most iconic cities and beaches — Dubai, Turkey, Thailand, Malaysia and Zanzibar — then home for our signature Uganda safaris."
           />
           <Link
             to="/destinations"
