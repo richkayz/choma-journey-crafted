@@ -63,7 +63,7 @@ function Hero() {
       <div className="absolute inset-0">
         <img
           src={heroAirport}
-          alt="Professional traveler walking through a modern international airport departure terminal with a rolling suitcase, passport and boarding pass"
+          alt="Choma Travels client checking in with a professional airline agent at an international airport terminal"
           className="w-full h-full object-cover animate-ken-burns"
           fetchPriority="high"
           width={1920}
