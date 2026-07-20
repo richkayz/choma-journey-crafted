@@ -59,13 +59,62 @@ function HomePage() {
 /* ---------- HERO ---------- */
 function Hero() {
   return (
-    <section className="relative min-h-[100svh] flex items-end overflow-hidden">
-      <div className="absolute inset-0">
+    <section className="relative md:min-h-[100svh] md:flex md:items-end overflow-hidden">
+      {/* MOBILE: full-visible image on top, content below */}
+      <div className="md:hidden bg-primary text-white pt-20">
+        <div className="relative w-full aspect-[4/5] overflow-hidden">
+          <img
+            src={heroAirport}
+            alt="Choma Travels client checking in with a professional airline agent at an international airport terminal"
+            className="w-full h-full object-cover object-center animate-ken-burns"
+            fetchPriority="high"
+            width={1920}
+            height={1200}
+          />
+          <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-b from-transparent to-primary" />
+        </div>
+        <div className="container-luxe pb-14 pt-4 animate-fade-up">
+          <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-dark text-xs font-medium tracking-wide">
+            <Sparkles className="w-3.5 h-3.5 text-gold" />
+            Licensed · IATA · 24/7 concierge
+          </span>
+          <h1 className="mt-5 font-display font-bold text-4xl sm:text-5xl leading-[1.05] text-balance">
+            We Get <span className="gold-text">You There</span>
+          </h1>
+          <p className="mt-4 text-base text-white/85 leading-relaxed">
+            Flights, safaris, airport transfers and international holiday packages — planned by
+            Uganda's most trusted travel team.
+          </p>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <Link to="/contact" className="btn-cta">
+              Plan My Trip <ArrowRight className="w-4 h-4" />
+            </Link>
+            <Link to="/destinations" className="btn-outline-light">
+              Explore
+            </Link>
+          </div>
+          <dl className="mt-10 grid grid-cols-3 gap-3">
+            {[
+              { k: "12k+", v: "Travellers" },
+              { k: "40+", v: "Destinations" },
+              { k: "4.9★", v: "Rating" },
+            ].map((s) => (
+              <div key={s.v} className="glass-dark rounded-2xl px-3 py-3">
+                <dt className="font-display text-2xl font-bold text-white">{s.k}</dt>
+                <dd className="text-xs text-white/75 mt-1">{s.v}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </div>
+
+      {/* DESKTOP: original overlay hero (unchanged) */}
+      <div className="hidden md:block absolute inset-0">
         <img
           src={heroAirport}
-          alt="Choma Travels client checking in with a professional airline agent at an international airport terminal"
+          alt=""
+          aria-hidden="true"
           className="w-full h-full object-cover animate-ken-burns"
-          fetchPriority="high"
           width={1920}
           height={1200}
         />
@@ -76,7 +125,7 @@ function Hero() {
         <div className="absolute inset-0 bg-gradient-to-r from-primary/85 via-primary/55 to-transparent md:to-primary/10" />
       </div>
 
-      <div className="container-luxe relative pb-24 md:pb-32 pt-32 text-white">
+      <div className="hidden md:block container-luxe relative pb-32 pt-32 text-white">
         <div className="max-w-2xl animate-fade-up">
           <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-dark text-xs md:text-sm font-medium tracking-wide">
             <Sparkles className="w-3.5 h-3.5 text-gold" />
@@ -99,7 +148,7 @@ function Hero() {
             </Link>
           </div>
 
-          <dl className="mt-14 grid grid-cols-3 gap-3 md:gap-6 max-w-lg">
+          <dl className="mt-14 grid grid-cols-3 gap-6 max-w-lg">
             {[
               { k: "12k+", v: "Travellers served" },
               { k: "40+", v: "Destinations" },
@@ -114,7 +163,6 @@ function Hero() {
         </div>
       </div>
 
-      {/* Scroll cue */}
       <div className="absolute bottom-6 left-1/2 -translate-x-1/2 text-white/60 text-xs tracking-[0.3em] uppercase animate-fade-in-slow hidden md:block">
         Scroll to explore
       </div>
