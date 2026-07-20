@@ -17,7 +17,7 @@ import { SiteLayout } from "@/components/site/SiteLayout";
 import { DESTINATIONS } from "@/lib/destinations";
 import { SERVICES } from "@/lib/services";
 import { SITE } from "@/lib/site";
-import heroGorilla from "@/assets/hero-gorilla.jpg";
+import heroAirport from "@/assets/hero-airport.jpg";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -62,8 +62,8 @@ function Hero() {
     <section className="relative min-h-[100svh] flex items-end overflow-hidden">
       <div className="absolute inset-0">
         <img
-          src={heroGorilla}
-          alt="Silverback mountain gorilla in Bwindi Impenetrable Forest, Uganda"
+          src={heroAirport}
+          alt="Professional traveler walking through a modern international airport departure terminal with a rolling suitcase, passport and boarding pass"
           className="w-full h-full object-cover animate-ken-burns"
           fetchPriority="high"
           width={1920}
@@ -73,7 +73,7 @@ function Hero() {
           className="absolute inset-0"
           style={{ background: "var(--gradient-hero)" }}
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-primary/60 via-transparent to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-r from-primary/85 via-primary/55 to-transparent md:to-primary/10" />
       </div>
 
       <div className="container-luxe relative pb-24 md:pb-32 pt-32 text-white">
