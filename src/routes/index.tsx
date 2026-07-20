@@ -22,17 +22,17 @@ import heroAirport from "@/assets/hero-airport.jpg";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Choma Travels — Flights, Safaris & Luxury Holidays from Uganda" },
+      { title: "Choma Travels — International Flight Tickets & Trip Organisation from Uganda" },
       {
         name: "description",
         content:
-          "Plan flights, gorilla trekking safaris, airport transfers, visas and worldwide holiday packages with Uganda's premier travel company.",
+          "Book international flight tickets, visas, hotels and complete trip organisation to Dubai, Turkey, Thailand, Malaysia, Zanzibar and beyond — plus signature Uganda safaris.",
       },
-      { property: "og:title", content: "Choma Travels — Flights, Safaris & Luxury Holidays from Uganda" },
+      { property: "og:title", content: "Choma Travels — International Flight Tickets & Trip Organisation from Uganda" },
       {
         property: "og:description",
         content:
-          "Plan flights, gorilla trekking safaris, airport transfers, visas and worldwide holiday packages with Uganda's premier travel company.",
+          "International flight tickets, visas, hotels and complete trip organisation from Uganda's most trusted travel team.",
       },
       { property: "og:url", content: "/" },
     ],
@@ -82,8 +82,8 @@ function Hero() {
             We Get <span className="gold-text">You There</span>
           </h1>
           <p className="mt-4 text-base text-white/85 leading-relaxed">
-            Flights, safaris, airport transfers and international holiday packages — planned by
-            Uganda's most trusted travel team.
+            International flight tickets, visas, hotels and full trip organisation to Dubai,
+            Turkey, Thailand, Malaysia and beyond — plus signature Uganda safaris.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <Link to="/contact" className="btn-cta">
@@ -135,9 +135,8 @@ function Hero() {
             We Get <span className="gold-text">You There</span>
           </h1>
           <p className="mt-6 text-base md:text-lg text-white/85 max-w-xl leading-relaxed">
-            Flights, safaris, airport transfers and international holiday packages — planned by
-            Uganda's most trusted travel team, from the moment you decide to travel until you're
-            safely home.
+            International flight tickets, visas, hotels and complete trip organisation to Dubai,
+            Turkey, Thailand, Malaysia and beyond — plus signature Uganda safaris when home calls.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link to="/contact" className="btn-cta">
@@ -246,7 +245,7 @@ function FeaturedDestinations() {
             align="left"
             eyebrow="Signature destinations"
             title={<>Places we know <span className="gold-text">by heart</span></>}
-            copy="Handpicked itineraries across Uganda, Africa and the world's most extraordinary places."
+            copy="Ticketed and organised trips to the world's most iconic cities and beaches — Dubai, Turkey, Thailand, Malaysia and Zanzibar — then home for our signature Uganda safaris."
           />
           <Link
             to="/destinations"
