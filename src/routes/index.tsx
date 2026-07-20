@@ -82,8 +82,8 @@ function Hero() {
             We Get <span className="gold-text">You There</span>
           </h1>
           <p className="mt-4 text-base text-white/85 leading-relaxed">
-            Flights, safaris, airport transfers and international holiday packages — planned by
-            Uganda's most trusted travel team.
+            International flight tickets, visas, hotels and full trip organisation to Dubai,
+            Turkey, Thailand, Malaysia and beyond — plus signature Uganda safaris.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <Link to="/contact" className="btn-cta">
