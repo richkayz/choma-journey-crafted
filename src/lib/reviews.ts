@@ -15,10 +15,11 @@
  * so the homepage never renders an empty section.
  */
 export const reviewsEmbed = {
-  scriptSrc: "",
-  widgetHtml: "",
+  scriptSrc: "https://static.elfsight.com/platform/platform.js",
+  widgetHtml:
+    '<div class="elfsight-app-b9f1129c-957a-4707-b36e-c7d406222978"></div>',
   /** Optional: link to your public review profile (Google/Trustpilot page). */
-  profileUrl: "",
+  profileUrl: "https://b9f1129c957a4707b36ec7d406222978.elf.site",
 };
 
 export const reviewsEmbedEnabled = () => reviewsEmbed.widgetHtml.trim().length > 0;
@@ -60,6 +61,6 @@ export const curatedReviews: CuratedReview[] = [
 ];
 
 export const reviewsAggregate = {
-  ratingValue: 4.9,
-  reviewCount: 187,
+  ratingValue: 5.0,
+  reviewCount: 4,
 };
