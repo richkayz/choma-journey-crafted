@@ -10,7 +10,6 @@ import {
   MapPin,
   MessageSquare,
   Sparkles,
-  Star,
   UsersRound,
 } from "lucide-react";
 import { LiveReviews } from "@/components/site/LiveReviews";
