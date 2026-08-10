@@ -15,7 +15,7 @@
  * so the homepage never renders an empty section.
  */
 export const reviewsEmbed = {
-  scriptSrc: "https://elfsightcdn.com/platform.js",
+  scriptSrc: "https://static.elfsight.com/platform/platform.js",
   widgetHtml:
     '<div class="elfsight-app-b9f1129c-957a-4707-b36e-c7d406222978" data-elfsight-app-lazy></div>',
   /** Optional: link to your public review profile (Google/Trustpilot page). */
