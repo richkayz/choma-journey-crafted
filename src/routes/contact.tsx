@@ -15,7 +15,7 @@ const DESC =
 const FAQS = [
   {
     q: "How quickly will I get a quote?",
-    a: "Every enquiry is answered by a real travel consultant within 24 hours — often within one hour during Kampala business hours (08:00–19:00 EAT).",
+    a: "Every enquiry is answered by a real travel consultant within 2412 hours — often within 05 to 15 Minutes during Kampala business hours (08:00–19:00 +03 EAT).",
   },
   {
     q: "Do you charge for quotes or consultations?",
