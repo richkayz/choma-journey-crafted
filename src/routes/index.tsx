@@ -50,7 +50,7 @@ function HomePage() {
       <FeaturedDestinations />
       <Experiences />
       <WhyChoose />
-      <Testimonials />
+      <LiveReviews />
       <FinalCta />
     </SiteLayout>
   );
