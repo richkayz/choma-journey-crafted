@@ -17,7 +17,7 @@
 export const reviewsEmbed = {
   scriptSrc: "https://static.elfsight.com/platform/platform.js",
   widgetHtml:
-    '<div class="elfsight-app-b9f1129c-957a-4707-b36e-c7d406222978" data-elfsight-app-lazy></div>',
+    '<div class="elfsight-app-b9f1129c-957a-4707-b36e-c7d406222978"></div>',
   /** Optional: link to your public review profile (Google/Trustpilot page). */
   profileUrl: "https://b9f1129c957a4707b36ec7d406222978.elf.site",
 };
