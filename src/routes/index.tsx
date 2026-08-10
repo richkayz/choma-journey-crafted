@@ -398,57 +398,8 @@ function WhyChoose() {
   );
 }
 
-/* ---------- TESTIMONIALS ---------- */
-function Testimonials() {
-  const quotes = [
-    {
-      name: "Sarah M.",
-      country: "United Kingdom",
-      text: "Choma made our gorilla trek in Bwindi absolutely seamless — from Heathrow all the way to the forest floor. Faultless.",
-    },
-    {
-      name: "James R.",
-      country: "Australia",
-      text: "Best travel team I've ever used. They fixed a re-route mid-trip in ninety minutes. That's why I only book with Choma.",
-    },
-    {
-      name: "Amira K.",
-      country: "UAE",
-      text: "Elegant, professional, always available. Our Dubai + Zanzibar honeymoon was flawlessly organised.",
-    },
-  ];
-  return (
-    <section className="py-20 md:py-28 bg-surface">
-      <div className="container-luxe">
-        <SectionHeader
-          eyebrow="What our travellers say"
-          title={<>Real journeys. <span className="gold-text">Real reviews.</span></>}
-        />
-        <div className="mt-14 grid md:grid-cols-3 gap-5 md:gap-6">
-          {quotes.map((q) => (
-            <figure
-              key={q.name}
-              className="rounded-3xl bg-card border border-border/70 p-6 md:p-8 shadow-[var(--shadow-card)] flex flex-col"
-            >
-              <div className="flex gap-1 text-gold">
-                {[...Array(5)].map((_, i) => (
-                  <Star key={i} className="w-4 h-4" fill="currentColor" />
-                ))}
-              </div>
-              <blockquote className="mt-4 text-base md:text-lg leading-relaxed text-foreground font-display font-medium">
-                "{q.text}"
-              </blockquote>
-              <figcaption className="mt-6 pt-4 border-t border-border/70">
-                <div className="font-semibold text-primary">{q.name}</div>
-                <div className="text-xs text-muted-foreground">{q.country}</div>
-              </figcaption>
-            </figure>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
+/* Testimonials replaced by <LiveReviews /> (src/components/site/LiveReviews.tsx) */
+
 
 /* ---------- FINAL CTA ---------- */
 function FinalCta() {
