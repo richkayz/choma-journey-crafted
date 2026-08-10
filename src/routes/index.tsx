@@ -13,6 +13,7 @@ import {
   Star,
   UsersRound,
 } from "lucide-react";
+import { LiveReviews } from "@/components/site/LiveReviews";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { DESTINATIONS } from "@/lib/destinations";
 import { SERVICES } from "@/lib/services";
