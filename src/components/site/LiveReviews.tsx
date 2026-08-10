@@ -91,18 +91,22 @@ export function LiveReviews() {
       reviewCount: reviewsAggregate.reviewCount,
       bestRating: 5,
     },
-    review: curatedReviews.map((r) => ({
-      "@type": "Review",
-      author: { "@type": "Person", name: r.name },
-      datePublished: r.date,
-      reviewBody: r.text,
-      reviewRating: {
-        "@type": "Rating",
-        ratingValue: r.rating,
-        bestRating: 5,
-        worstRating: 1,
-      },
-    })),
+    ...(live
+      ? {}
+      : {
+          review: curatedReviews.map((r) => ({
+            "@type": "Review",
+            author: { "@type": "Person", name: r.name },
+            datePublished: r.date,
+            reviewBody: r.text,
+            reviewRating: {
+              "@type": "Rating",
+              ratingValue: r.rating,
+              bestRating: 5,
+              worstRating: 1,
+            },
+          })),
+        }),
   };
 
   return (
@@ -120,8 +124,8 @@ export function LiveReviews() {
             travellers worldwide
           </h2>
           <p className="mt-4 text-muted-foreground md:text-lg">
-            {reviewsAggregate.reviewCount}+ verified reviews from clients flying with
-            Choma Travels across Africa, the Middle East, Asia and Europe.
+            Verified Google reviews from clients flying with Choma Travels across Africa,
+            the Middle East, Asia and Europe.
           </p>
           {reviewsEmbed.profileUrl && (
             <a

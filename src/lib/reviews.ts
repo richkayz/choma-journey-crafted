@@ -61,6 +61,6 @@ export const curatedReviews: CuratedReview[] = [
 ];
 
 export const reviewsAggregate = {
-  ratingValue: 4.9,
-  reviewCount: 187,
+  ratingValue: 5.0,
+  reviewCount: 4,
 };
