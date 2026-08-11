@@ -1,9 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useServerFn } from "@tanstack/react-start";
 import { Mail, MapPin, MessageCircle, Phone, Send } from "lucide-react";
 import { useState } from "react";
 import { z } from "zod";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { Breadcrumbs, breadcrumbJsonLd } from "@/components/site/Breadcrumbs";
+import { submitEnquiry } from "@/lib/enquiry.functions";
 import { SITE } from "@/lib/site";
 
 const BASE = "https://chomatravels.com";
@@ -112,9 +114,12 @@ function buildMessage(v: FormValues) {
 
 function ContactPage() {
   const [sent, setSent] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [formError, setFormError] = useState<string | null>(null);
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const send = useServerFn(submitEnquiry);
 
-  const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const fd = new FormData(e.currentTarget);
     const raw = Object.fromEntries(fd.entries());
@@ -129,15 +134,33 @@ function ContactPage() {
       return;
     }
     setErrors({});
-    const body = buildMessage(parsed.data);
-    const wa = `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(body)}`;
-    const subject = `Travel enquiry from ${parsed.data.name}`;
-    const mailto = `mailto:${SITE.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    // Try to open WhatsApp first (new tab); fall back to email if the tab is blocked.
-    const opened = window.open(wa, "_blank", "noopener,noreferrer");
-    if (!opened) window.location.href = mailto;
-    setSent(true);
+    if (parsed.data.website) return; // honeypot
+    setFormError(null);
+    setSending(true);
+    const { website: _hp, ...values } = parsed.data;
+    try {
+      await send({
+        data: {
+          ...values,
+          destination: values.destination || undefined,
+          dates: values.dates || undefined,
+          services: values.services || undefined,
+          message: values.message || undefined,
+        },
+      });
+      setSent(true);
+    } catch {
+      const body = buildMessage(parsed.data);
+      setFormError(
+        "We couldn't send your enquiry automatically. Please email us or send it on WhatsApp — we've kept your details ready.",
+      );
+      const wa = `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(body)}`;
+      window.open(wa, "_blank", "noopener,noreferrer");
+    } finally {
+      setSending(false);
+    }
   };
+
 
   return (
     <SiteLayout>
@@ -166,8 +189,8 @@ function ContactPage() {
           >
             <h2 className="font-display font-semibold text-2xl text-primary">Request a quote</h2>
             <p className="text-sm text-muted-foreground mt-1">
-              No commitment — free advice from a real planner. We'll deliver your enquiry to our
-              team on WhatsApp and email.
+              No commitment — free advice from a real planner. Your enquiry is emailed straight to
+              our consultants at {SITE.email}.
             </p>
 
             {/* honeypot */}
@@ -186,11 +209,11 @@ function ContactPage() {
                   <Send className="w-5 h-5" aria-hidden="true" />
                 </div>
                 <h3 className="mt-4 font-display font-semibold text-lg text-primary">
-                  Thank you — we've got your enquiry.
+                  Message sent — thank you!
                 </h3>
                 <p className="mt-2 text-sm text-muted-foreground">
-                  We opened WhatsApp so our team gets an instant notification. If it didn't open,
-                  please email {SITE.email} or call {SITE.phone}.
+                  Your enquiry has been emailed to {SITE.email}. A consultant will reply to you
+                  shortly. Need us faster? Call {SITE.phone} or message us on WhatsApp.
                 </p>
                 <div className="mt-5 flex flex-wrap justify-center gap-3">
                   <a
@@ -247,12 +270,22 @@ function ContactPage() {
                 <Field label="Tell us about your trip" error={errors.message}>
                   <textarea rows={4} name="message" className={inputCls} />
                 </Field>
-                <button type="submit" className="btn-cta mt-2 justify-self-start">
-                  <Send className="w-4 h-4" /> Send enquiry
+                {formError && (
+                  <p role="alert" className="text-sm text-cta font-medium">
+                    {formError}
+                  </p>
+                )}
+                <button
+                  type="submit"
+                  disabled={sending}
+                  aria-busy={sending}
+                  className="btn-cta mt-2 justify-self-start disabled:opacity-60 disabled:cursor-not-allowed"
+                >
+                  <Send className="w-4 h-4" /> {sending ? "Sending…" : "Send enquiry"}
                 </button>
                 <p className="text-xs text-muted-foreground">
-                  On submit we open WhatsApp with your enquiry pre-filled and deliver it to our
-                  team. Prefer email? Write directly to {SITE.email}.
+                  We email your enquiry directly to {SITE.email} and reply within hours. Prefer
+                  chat? WhatsApp {SITE.phone}.
                 </p>
               </div>
             )}
