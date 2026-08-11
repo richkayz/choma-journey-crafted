@@ -54,7 +54,8 @@ export async function sendEnquiryEmail(data: EnquiryPayload) {
       "X-Connection-Api-Key": resendKey,
     },
     body: JSON.stringify({
-      from: "Choma Travels Website <onboarding@resend.dev>",
+      // Switch to a chomatravels.com sender once the domain is verified in Resend.
+      from: process.env["RESEND_FROM"] || "Choma Travels Website <onboarding@resend.dev>",
       to: ["info@chomatravels.com"],
       reply_to: data.email,
       subject: `Travel enquiry from ${data.name}${data.destination ? ` — ${data.destination}` : ""}`,
