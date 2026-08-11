@@ -112,9 +112,12 @@ function buildMessage(v: FormValues) {
 
 function ContactPage() {
   const [sent, setSent] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [formError, setFormError] = useState<string | null>(null);
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const send = useServerFn(submitEnquiry);
 
-  const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const fd = new FormData(e.currentTarget);
     const raw = Object.fromEntries(fd.entries());
@@ -129,15 +132,33 @@ function ContactPage() {
       return;
     }
     setErrors({});
-    const body = buildMessage(parsed.data);
-    const wa = `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(body)}`;
-    const subject = `Travel enquiry from ${parsed.data.name}`;
-    const mailto = `mailto:${SITE.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    // Try to open WhatsApp first (new tab); fall back to email if the tab is blocked.
-    const opened = window.open(wa, "_blank", "noopener,noreferrer");
-    if (!opened) window.location.href = mailto;
-    setSent(true);
+    if (parsed.data.website) return; // honeypot
+    setFormError(null);
+    setSending(true);
+    const { website: _hp, ...values } = parsed.data;
+    try {
+      await send({
+        data: {
+          ...values,
+          destination: values.destination || undefined,
+          dates: values.dates || undefined,
+          services: values.services || undefined,
+          message: values.message || undefined,
+        },
+      });
+      setSent(true);
+    } catch {
+      const body = buildMessage(parsed.data);
+      setFormError(
+        "We couldn't send your enquiry automatically. Please email us or send it on WhatsApp — we've kept your details ready.",
+      );
+      const wa = `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(body)}`;
+      window.open(wa, "_blank", "noopener,noreferrer");
+    } finally {
+      setSending(false);
+    }
   };
+
 
   return (
     <SiteLayout>
