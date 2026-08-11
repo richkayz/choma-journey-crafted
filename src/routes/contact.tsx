@@ -189,8 +189,8 @@ function ContactPage() {
           >
             <h2 className="font-display font-semibold text-2xl text-primary">Request a quote</h2>
             <p className="text-sm text-muted-foreground mt-1">
-              No commitment — free advice from a real planner. We'll deliver your enquiry to our
-              team on WhatsApp and email.
+              No commitment — free advice from a real planner. Your enquiry is emailed straight to
+              our consultants at {SITE.email}.
             </p>
 
             {/* honeypot */}
@@ -209,11 +209,11 @@ function ContactPage() {
                   <Send className="w-5 h-5" aria-hidden="true" />
                 </div>
                 <h3 className="mt-4 font-display font-semibold text-lg text-primary">
-                  Thank you — we've got your enquiry.
+                  Message sent — thank you!
                 </h3>
                 <p className="mt-2 text-sm text-muted-foreground">
-                  We opened WhatsApp so our team gets an instant notification. If it didn't open,
-                  please email {SITE.email} or call {SITE.phone}.
+                  Your enquiry has been emailed to {SITE.email}. A consultant will reply to you
+                  shortly. Need us faster? Call {SITE.phone} or message us on WhatsApp.
                 </p>
                 <div className="mt-5 flex flex-wrap justify-center gap-3">
                   <a
@@ -270,12 +270,22 @@ function ContactPage() {
                 <Field label="Tell us about your trip" error={errors.message}>
                   <textarea rows={4} name="message" className={inputCls} />
                 </Field>
-                <button type="submit" className="btn-cta mt-2 justify-self-start">
-                  <Send className="w-4 h-4" /> Send enquiry
+                {formError && (
+                  <p role="alert" className="text-sm text-cta font-medium">
+                    {formError}
+                  </p>
+                )}
+                <button
+                  type="submit"
+                  disabled={sending}
+                  aria-busy={sending}
+                  className="btn-cta mt-2 justify-self-start disabled:opacity-60 disabled:cursor-not-allowed"
+                >
+                  <Send className="w-4 h-4" /> {sending ? "Sending…" : "Send enquiry"}
                 </button>
                 <p className="text-xs text-muted-foreground">
-                  On submit we open WhatsApp with your enquiry pre-filled and deliver it to our
-                  team. Prefer email? Write directly to {SITE.email}.
+                  We email your enquiry directly to {SITE.email} and reply within hours. Prefer
+                  chat? WhatsApp {SITE.phone}.
                 </p>
               </div>
             )}
