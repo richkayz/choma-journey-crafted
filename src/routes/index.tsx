@@ -129,7 +129,7 @@ function Hero() {
         <div className="max-w-2xl animate-fade-up">
           <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-dark text-xs md:text-sm font-medium tracking-wide">
             <Sparkles className="w-3.5 h-3.5 text-gold" />
-            Licensed · IATA affiliated · 24/7 concierge
+            Licensed · IATA Certified · 24/7 concierge
           </span>
           <h1 className="mt-6 font-display font-bold text-4xl sm:text-5xl md:text-6xl lg:text-7xl leading-[1.05] text-balance">
             We Get <span className="gold-text">You There</span>
@@ -172,9 +172,9 @@ function Hero() {
 /* ---------- TRUST BAR ---------- */
 function TrustBar() {
   const items = [
-    "IATA Affiliated",
+    "IATA Certified",
     "Uganda Tourism Board",
-    "AUTO Member",
+    "Tugata",
     "Trusted by 12,000+",
     "24/7 Support",
   ];
