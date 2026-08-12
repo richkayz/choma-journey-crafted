@@ -80,7 +80,12 @@ function Hero() {
           </span>
           <h1 className="mt-5 font-display font-bold text-4xl sm:text-5xl leading-[1.05] text-balance">
             We Get <span className="gold-text">You There</span>
+            <span className="sr-only">
+              {" "}
+              — international flights, visas and Uganda safaris from Kampala
+            </span>
           </h1>
+
           <p className="mt-4 text-base text-white/85 leading-relaxed">
             International flight tickets, visas, hotels and full trip organisation to Dubai,
             Turkey, Thailand, Malaysia and beyond — plus signature Uganda safaris.
