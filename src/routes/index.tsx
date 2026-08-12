@@ -22,13 +22,13 @@ import heroAirport from "@/assets/hero-airport.jpg";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Choma Travels — International Flight Tickets & Trip Organisation from Uganda" },
+      { title: "Choma Travels — International Flights & Trip Planning" },
       {
         name: "description",
         content:
-          "Book international flight tickets, visas, hotels and complete trip organisation to Dubai, Turkey, Thailand, Malaysia, Zanzibar and beyond — plus signature Uganda safaris.",
+          "Book international flights, visas and hotels from Uganda to Dubai, Turkey, Thailand and beyond, plus signature Uganda safaris.",
       },
-      { property: "og:title", content: "Choma Travels — International Flight Tickets & Trip Organisation from Uganda" },
+      { property: "og:title", content: "Choma Travels — International Flights & Trip Planning" },
       {
         property: "og:description",
         content:
@@ -80,7 +80,12 @@ function Hero() {
           </span>
           <h1 className="mt-5 font-display font-bold text-4xl sm:text-5xl leading-[1.05] text-balance">
             We Get <span className="gold-text">You There</span>
+            <span className="sr-only">
+              {" "}
+              — international flights, visas and Uganda safaris from Kampala
+            </span>
           </h1>
+
           <p className="mt-4 text-base text-white/85 leading-relaxed">
             International flight tickets, visas, hotels and full trip organisation to Dubai,
             Turkey, Thailand, Malaysia and beyond — plus signature Uganda safaris.
@@ -131,9 +136,13 @@ function Hero() {
             <Sparkles className="w-3.5 h-3.5 text-gold" />
             Licensed · IATA Certified · 24/7 concierge
           </span>
-          <h1 className="mt-6 font-display font-bold text-4xl sm:text-5xl md:text-6xl lg:text-7xl leading-[1.05] text-balance">
+          <p
+            aria-hidden="true"
+            className="mt-6 font-display font-bold text-4xl sm:text-5xl md:text-6xl lg:text-7xl leading-[1.05] text-balance"
+          >
             We Get <span className="gold-text">You There</span>
-          </h1>
+          </p>
+
           <p className="mt-6 text-base md:text-lg text-white/85 max-w-xl leading-relaxed">
             International flight tickets, visas, hotels and complete trip organisation to Dubai,
             Turkey, Thailand, Malaysia and beyond — plus signature Uganda safaris when home calls.
@@ -223,7 +232,7 @@ function Services() {
                   to="/services"
                   className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-primary group-hover:text-cta transition-colors"
                 >
-                  Learn more <ArrowRight className="w-3.5 h-3.5" />
+                  Explore {s.title} <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
               </div>
             </div>

@@ -9,9 +9,9 @@ const REGIONS = ["All", "Uganda", "Africa", "Middle East", "Asia", "Europe"] as 
 
 const BASE = "https://chomatravels.com";
 const URL = `${BASE}/destinations`;
-const TITLE = "Travel Destinations — Uganda Safaris, Dubai, Zanzibar, Turkey, Thailand | Choma Travels";
+const TITLE = "Travel Destinations — Uganda Safaris & Global Tours";
 const DESC =
-  "Handpicked travel destinations from Uganda: gorilla trekking in Bwindi, Murchison Falls safaris, Dubai holidays, Zanzibar beaches, Turkey, Thailand & Malaysia packages.";
+  "Handpicked trips from Uganda: Bwindi gorilla trekking, Murchison Falls, Dubai, Zanzibar, Turkey, Thailand and Malaysia packages.";
 
 export const Route = createFileRoute("/destinations")({
   head: () => ({

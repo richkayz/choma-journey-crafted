@@ -6,9 +6,9 @@ import { SERVICES } from "@/lib/services";
 
 const BASE = "https://chomatravels.com";
 const URL = `${BASE}/services`;
-const TITLE = "Travel Services in Uganda — Flights, Airport Transfers, Visas & Safaris | Choma Travels";
+const TITLE = "Travel Services in Uganda — Flights, Visas & Safaris";
 const DESC =
-  "Complete travel services from Kampala: international flight bookings, Entebbe airport transfers, visa assistance, travel insurance, hotel reservations, corporate travel and Uganda safaris.";
+  "Flight bookings, Entebbe airport transfers, visa help, travel insurance, hotel reservations, corporate travel and Uganda safaris from Kampala.";
 
 export const Route = createFileRoute("/services")({
   head: () => ({

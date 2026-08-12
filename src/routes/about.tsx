@@ -7,9 +7,9 @@ import edAsset from "@/assets/executive-director.asset.json";
 
 const BASE = "https://chomatravels.com";
 const URL = `${BASE}/about`;
-const TITLE = "About Choma Travels — Uganda's Trusted Travel Agency in Kampala";
+const TITLE = "About Choma Travels — Trusted Uganda Travel Agency";
 const DESC =
-  "Meet the team behind Choma Travels, a licensed Kampala-based travel agency delivering flights, gorilla trekking safaris, visas and worldwide holidays since day one.";
+  "Meet the licensed Kampala team behind Choma Travels: flights, gorilla trekking safaris, visas and worldwide holidays, planned end to end.";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
