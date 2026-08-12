@@ -7,9 +7,9 @@ import heroGorilla from "@/assets/hero-gorilla.jpg";
 
 const BASE = "https://chomatravels.com";
 const URL = `${BASE}/safaris`;
-const TITLE = "Uganda Safaris & Gorilla Trekking Tours from Kampala | Choma Travels";
+const TITLE = "Uganda Safaris & Gorilla Trekking | Choma Travels";
 const DESC =
-  "Award-winning Uganda safari packages: gorilla trekking in Bwindi, big-cat drives in Queen Elizabeth National Park, Murchison Falls, Kidepo Valley and Rwenzori hiking — planned by local experts.";
+  "Uganda safari packages: Bwindi gorilla trekking, Queen Elizabeth game drives, Murchison Falls, Kidepo and Rwenzori hikes, by local experts.";
 
 const FAQS = [
   {

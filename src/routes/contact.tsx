@@ -10,9 +10,9 @@ import { SITE } from "@/lib/site";
 
 const BASE = "https://chomatravels.com";
 const URL_SELF = `${BASE}/contact`;
-const TITLE = "Contact Choma Travels — Free Travel Quote in 24 Hours | Kampala, Uganda";
+const TITLE = "Contact Choma Travels — Get a Free Travel Quote";
 const DESC =
-  "Get a personalised travel quote in under 24 hours. WhatsApp +256 783 933 461, call, or email info@chomatravels.com. Office at US Mall Kyanja, Kampala, Uganda.";
+  "Get a personalised travel quote fast. WhatsApp +256 783 933 461, call or email info@chomatravels.com. Office: US Mall Kyanja, Kampala.";
 
 const FAQS = [
   {

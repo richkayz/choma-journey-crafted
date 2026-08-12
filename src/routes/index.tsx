@@ -22,13 +22,13 @@ import heroAirport from "@/assets/hero-airport.jpg";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Choma Travels — International Flight Tickets & Trip Organisation from Uganda" },
+      { title: "Choma Travels — International Flights & Trip Planning" },
       {
         name: "description",
         content:
-          "Book international flight tickets, visas, hotels and complete trip organisation to Dubai, Turkey, Thailand, Malaysia, Zanzibar and beyond — plus signature Uganda safaris.",
+          "Book international flights, visas and hotels from Uganda to Dubai, Turkey, Thailand and beyond, plus signature Uganda safaris.",
       },
-      { property: "og:title", content: "Choma Travels — International Flight Tickets & Trip Organisation from Uganda" },
+      { property: "og:title", content: "Choma Travels — International Flights & Trip Planning" },
       {
         property: "og:description",
         content:
@@ -223,7 +223,7 @@ function Services() {
                   to="/services"
                   className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-primary group-hover:text-cta transition-colors"
                 >
-                  Learn more <ArrowRight className="w-3.5 h-3.5" />
+                  Explore {s.title} <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
               </div>
             </div>
