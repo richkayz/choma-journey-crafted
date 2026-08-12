@@ -136,9 +136,13 @@ function Hero() {
             <Sparkles className="w-3.5 h-3.5 text-gold" />
             Licensed · IATA Certified · 24/7 concierge
           </span>
-          <h1 className="mt-6 font-display font-bold text-4xl sm:text-5xl md:text-6xl lg:text-7xl leading-[1.05] text-balance">
+          <p
+            aria-hidden="true"
+            className="mt-6 font-display font-bold text-4xl sm:text-5xl md:text-6xl lg:text-7xl leading-[1.05] text-balance"
+          >
             We Get <span className="gold-text">You There</span>
-          </h1>
+          </p>
+
           <p className="mt-6 text-base md:text-lg text-white/85 max-w-xl leading-relaxed">
             International flight tickets, visas, hotels and complete trip organisation to Dubai,
             Turkey, Thailand, Malaysia and beyond — plus signature Uganda safaris when home calls.
