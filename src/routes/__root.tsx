@@ -87,6 +87,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:description", content: "Flights, gorilla trekking safaris, airport transfers, visas and worldwide holiday packages from Uganda's premier travel company." },
       { property: "og:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/jn6KUfJX5rhg5ygQn62p5jgsX7G3/social-images/social-1784308594755-WhatsApp_Image_2026-07-16_at_11.42.26_AM.webp" },
       { name: "twitter:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/jn6KUfJX5rhg5ygQn62p5jgsX7G3/social-images/social-1784308594755-WhatsApp_Image_2026-07-16_at_11.42.26_AM.webp" },
+      { name: "google-site-verification", content: "E29mPYDTMZYbOJLZ9ROueGdCcugC6uRYzk5ZuFZxZ0s" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
