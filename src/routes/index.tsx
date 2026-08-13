@@ -13,6 +13,7 @@ import {
   UsersRound,
 } from "lucide-react";
 import { LiveReviews } from "@/components/site/LiveReviews";
+import { ServiceSearch } from "@/components/site/ServiceSearch";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { DESTINATIONS } from "@/lib/destinations";
 import { SERVICES } from "@/lib/services";
@@ -45,6 +46,7 @@ function HomePage() {
   return (
     <SiteLayout>
       <Hero />
+      <ServiceSearch />
       <TrustBar />
       <Services />
       <FeaturedDestinations />
