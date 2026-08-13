@@ -81,7 +81,8 @@ function ServicesPage() {
           {SERVICES.map((s) => (
             <article
               key={s.slug}
-              className="rounded-3xl bg-card border border-border/70 p-7 md:p-8 hover:shadow-[var(--shadow-luxe)] transition-shadow"
+              id={s.slug}
+              className="scroll-mt-28 rounded-3xl bg-card border border-border/70 p-7 md:p-8 hover:shadow-[var(--shadow-luxe)] transition-shadow"
             >
               <div className="flex items-start gap-5">
                 <div className="grid place-items-center w-14 h-14 rounded-2xl bg-gradient-to-br from-primary to-[oklch(0.35_0.08_258)] text-primary-foreground shrink-0">
