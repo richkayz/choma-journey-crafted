@@ -10,6 +10,9 @@ import {
   Briefcase,
   Users,
   GraduationCap,
+  Heart,
+  Ship,
+  Map,
 } from "lucide-react";
 
 export type Service = {
@@ -18,7 +21,10 @@ export type Service = {
   short: string;
   description: string;
   icon: LucideIcon;
+  emoji?: string;
+  keywords?: string[];
 };
+
 
 export const SERVICES: Service[] = [
   {
