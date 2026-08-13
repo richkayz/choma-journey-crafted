@@ -145,7 +145,7 @@ export function ServiceSearch() {
                 placeholder="Search flights, hotels, safaris, visas, honeymoons and more..."
                 aria-expanded={open}
                 aria-controls="service-search-suggestions"
-                className="flex-1 min-w-0 bg-transparent text-sm md:text-base text-foreground placeholder:text-muted-foreground/80 outline-none py-1.5"
+                className="flex-1 min-w-0 bg-transparent [&::-webkit-search-cancel-button]:appearance-none text-sm md:text-base text-foreground placeholder:text-muted-foreground/80 outline-none py-1.5"
               />
               {query && (
                 <button
