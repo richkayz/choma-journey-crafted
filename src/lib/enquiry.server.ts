@@ -54,9 +54,11 @@ export async function sendEnquiryEmail(data: EnquiryPayload) {
       "X-Connection-Api-Key": resendKey,
     },
     body: JSON.stringify({
-      // Switch to a chomatravels.com sender once the domain is verified in Resend.
+      // Resend sandbox: unverified domains may only send from onboarding@resend.dev
+      // to the account owner. Verify chomatravels.com at resend.com/domains, then set
+      // RESEND_FROM="Choma Travels <info@chomatravels.com>" and RESEND_TO="info@chomatravels.com".
       from: process.env["RESEND_FROM"] || "Choma Travels Website <onboarding@resend.dev>",
-      to: ["info@chomatravels.com"],
+      to: [process.env["RESEND_TO"] || "richkayz@gmail.com"],
       reply_to: data.email,
       subject: `Travel enquiry from ${data.name}${data.destination ? ` — ${data.destination}` : ""}`,
       html,
