@@ -15,4 +15,12 @@ const enquirySchema = z.object({
 
 export const submitEnquiry = createServerFn({ method: "POST" })
   .inputValidator((data: unknown) => enquirySchema.parse(data))
-  .handler(async ({ data }) => sendEnquiryEmail(data));
+  .handler(async ({ data }) => {
+    const { sendEnquiryEmail } = await import("./enquiry.server");
+    const { sendEnquiryWhatsApp } = await import("./whatsapp.server");
+    const [emailResult] = await Promise.all([
+      sendEnquiryEmail(data),
+      sendEnquiryWhatsApp(data),
+    ]);
+    return emailResult;
+  });
