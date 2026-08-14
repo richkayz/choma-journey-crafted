@@ -18,9 +18,22 @@ export const submitEnquiry = createServerFn({ method: "POST" })
   .handler(async ({ data }) => {
     const { sendEnquiryEmail } = await import("./enquiry.server");
     const { sendEnquiryWhatsApp } = await import("./alerts.server");
-    const [emailResult] = await Promise.all([
+    const [emailResult, smsResult] = await Promise.allSettled([
       sendEnquiryEmail(data),
       sendEnquiryWhatsApp(data),
     ]);
-    return emailResult;
+
+    if (emailResult.status === "rejected") {
+      console.error("Enquiry email failed:", emailResult.reason);
+    }
+    if (smsResult.status === "rejected") {
+      console.error("Enquiry SMS failed:", smsResult.reason);
+    }
+
+    // Never fail the visitor's submission because a notification channel is down.
+    return {
+      ok: true as const,
+      emailSent: emailResult.status === "fulfilled",
+      smsSent: smsResult.status === "fulfilled",
+    };
   });
