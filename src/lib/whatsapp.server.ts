@@ -28,10 +28,9 @@ function buildText(data: EnquiryPayload) {
 export async function sendEnquiryWhatsApp(data: EnquiryPayload) {
   const lovableKey = process.env["LOVABLE_API_KEY"];
   const twilioKey = process.env["TWILIO_API_KEY"];
-  const accountSid = process.env["TWILIO_ACCOUNT_SID"];
   const from = process.env["TWILIO_WHATSAPP_FROM"]; // e.g. whatsapp:+14155238886
 
-  if (!lovableKey || !twilioKey || !accountSid || !from) {
+  if (!lovableKey || !twilioKey || !from) {
     console.warn("WhatsApp notification skipped: Twilio is not fully configured");
     return { ok: false as const, skipped: true as const };
   }
@@ -43,7 +42,8 @@ export async function sendEnquiryWhatsApp(data: EnquiryPayload) {
   });
 
   try {
-    const res = await fetch(`${GATEWAY_URL}/2010-04-01/Accounts/${accountSid}/Messages.json`, {
+    // The gateway prepends /2010-04-01/Accounts/{AccountSid} automatically.
+    const res = await fetch(`${GATEWAY_URL}/Messages.json`, {
       method: "POST",
       headers: {
         "Content-Type": "application/x-www-form-urlencoded",
