@@ -1,66 +1,66 @@
 import type { EnquiryPayload } from "./enquiry.server";
 
-const GATEWAY_URL = "https://connector-gateway.lovable.dev/twilio";
+const EGOSMS_URL = "https://www.egosms.co/api/v1/plus/json/";
 
-/** Office WhatsApp number that receives enquiry alerts (E.164, no +). */
-const NOTIFY_TO = "256758404204";
+/** Office number that receives enquiry alerts (E.164). */
+const NOTIFY_TO = "+256758404204";
 
 function buildText(data: EnquiryPayload) {
   const lines = [
-    "*New enquiry — chomatravels.com*",
-    "",
+    "New enquiry - chomatravels.com",
     `Name: ${data.name}`,
-    `Email: ${data.email}`,
     `Phone: ${data.phone}`,
-    data.destination ? `Destination: ${data.destination}` : null,
-    data.dates ? `Travel dates: ${data.dates}` : null,
-    data.pax ? `Travellers: ${data.pax}` : null,
+    `Email: ${data.email}`,
+    data.destination ? `Dest: ${data.destination}` : null,
+    data.dates ? `Dates: ${data.dates}` : null,
+    data.pax ? `Pax: ${data.pax}` : null,
     data.services ? `Services: ${data.services}` : null,
-    data.message ? `\nMessage:\n${data.message}` : null,
+    data.message ? `Msg: ${data.message}` : null,
   ].filter(Boolean);
-  return lines.join("\n");
+  // Keep the alert compact for SMS delivery.
+  return lines.join("\n").slice(0, 640);
 }
 
 /**
- * Sends a WhatsApp alert to the office number for every new enquiry.
- * Never throws — the enquiry itself must not fail if messaging is down.
+ * Sends an instant SMS alert (via EgoSMS) to the office number for every new
+ * enquiry. Never throws — the enquiry must not fail if messaging is down.
  */
 export async function sendEnquiryWhatsApp(data: EnquiryPayload) {
-  const lovableKey = process.env["LOVABLE_API_KEY"];
-  const twilioKey = process.env["TWILIO_API_KEY"];
-  const from = process.env["TWILIO_WHATSAPP_FROM"]; // e.g. whatsapp:+14155238886
+  const username = process.env["EGOSMS_USERNAME"];
+  const password = process.env["EGOSMS_PASSWORD"];
+  const sender = process.env["EGOSMS_SENDER_ID"] || "ChomaTravels";
 
-  if (!lovableKey || !twilioKey || !from) {
-    console.warn("WhatsApp notification skipped: Twilio is not fully configured");
+  if (!username || !password) {
+    console.warn("Enquiry alert skipped: EgoSMS is not configured");
     return { ok: false as const, skipped: true as const };
   }
 
-  const body = new URLSearchParams({
-    From: from.startsWith("whatsapp:") ? from : `whatsapp:${from}`,
-    To: `whatsapp:+${NOTIFY_TO}`,
-    Body: buildText(data),
-  });
-
   try {
-    // The gateway prepends /2010-04-01/Accounts/{AccountSid} automatically.
-    const res = await fetch(`${GATEWAY_URL}/Messages.json`, {
+    const res = await fetch(EGOSMS_URL, {
       method: "POST",
-      headers: {
-        "Content-Type": "application/x-www-form-urlencoded",
-        Authorization: `Bearer ${lovableKey}`,
-        "X-Connection-Api-Key": twilioKey,
-      },
-      body: body.toString(),
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        method: "SendSms",
+        userdata: { username, password },
+        msgdata: [
+          {
+            number: NOTIFY_TO,
+            message: buildText(data),
+            senderid: sender,
+            priority: "0",
+          },
+        ],
+      }),
     });
 
-    if (!res.ok) {
-      const text = await res.text();
-      console.error(`Twilio WhatsApp failed [${res.status}]: ${text}`);
+    const text = await res.text();
+    if (!res.ok || /Failed|error/i.test(text)) {
+      console.error(`EgoSMS alert failed [${res.status}]: ${text}`);
       return { ok: false as const, skipped: false as const };
     }
     return { ok: true as const };
   } catch (err) {
-    console.error("Twilio WhatsApp request error", err);
+    console.error("EgoSMS request error", err);
     return { ok: false as const, skipped: false as const };
   }
 }
