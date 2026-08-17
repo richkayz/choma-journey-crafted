@@ -12,7 +12,7 @@ const BASE = "https://chomatravels.com";
 const URL_SELF = `${BASE}/contact`;
 const TITLE = "Contact Choma Travels — Get a Free Travel Quote";
 const DESC =
-  "Get a personalised travel quote fast. WhatsApp +256 783 933 461, call or email info@chomatravels.com. Office: US Mall Kyanja, Kampala.";
+  "Get a personalised travel quote fast. WhatsApp +256 758 404 204, call or email info@chomatravels.com. Office: US Mall Kyanja, Kampala.";
 
 const FAQS = [
   {
