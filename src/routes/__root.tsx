@@ -121,7 +121,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
               logo: "https://chomatravels.com/choma-favicon.png",
               image: "https://chomatravels.com/choma-favicon.png",
               email: "info@chomatravels.com",
-              telephone: "+256783933461",
+              telephone: "+256758404204",
               priceRange: "$$-$$$$",
               areaServed: [
                 "Uganda",
@@ -140,7 +140,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
               contactPoint: [
                 {
                   "@type": "ContactPoint",
-                  telephone: "+256783933461",
+                  telephone: "+256758404204",
                   contactType: "reservations",
                   areaServed: "Worldwide",
                   availableLanguage: ["English", "Swahili", "Luganda"],
