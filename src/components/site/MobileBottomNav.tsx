@@ -17,7 +17,7 @@ export function MobileBottomNav() {
         ))}
         <div className="relative flex items-center justify-center">
           <a
-            href="tel:+256783933461"
+            href="tel:+256758404204"
             aria-label="Call us"
             className="absolute -top-5 grid place-items-center w-14 h-14 rounded-full bg-gradient-to-br from-[oklch(0.75_0.19_50)] to-[oklch(0.68_0.2_40)] text-white shadow-[0_10px_25px_-5px_rgba(249,115,22,0.55)]"
           >
