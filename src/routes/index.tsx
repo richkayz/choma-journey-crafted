@@ -66,8 +66,8 @@ function Hero() {
       <div className="md:hidden bg-primary text-white pt-20">
         <div className="relative w-full aspect-[4/5] overflow-hidden">
           <img
-            src={heroAirport}
-            alt="Choma Travels client checking in with a professional airline agent at an international airport terminal"
+            src={heroCouple.url}
+            alt="A couple enjoying a scenic coastal view from their hotel balcony with luggage, ready for their Choma Travels trip"
             className="w-full h-full object-cover object-center animate-ken-burns"
             fetchPriority="high"
             width={1920}
@@ -118,7 +118,7 @@ function Hero() {
       {/* DESKTOP: original overlay hero (unchanged) */}
       <div className="hidden md:block absolute inset-0">
         <img
-          src={heroAirport}
+          src={heroCouple.url}
           alt=""
           aria-hidden="true"
           className="w-full h-full object-cover animate-ken-burns"
