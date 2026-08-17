@@ -18,7 +18,7 @@ import { SiteLayout } from "@/components/site/SiteLayout";
 import { DESTINATIONS } from "@/lib/destinations";
 import { SERVICES } from "@/lib/services";
 import { SITE } from "@/lib/site";
-import heroAirport from "@/assets/hero-airport.jpg";
+import heroCouple from "@/assets/hero-couple.png.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
