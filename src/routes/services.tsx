@@ -77,42 +77,53 @@ function ServicesPage() {
       </section>
 
       <section className="py-16 md:py-24">
-        <div className="container-luxe grid gap-6 md:grid-cols-2">
+        <div className="container-luxe grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {SERVICES.map((s) => (
-            <article
+            <Link
               key={s.slug}
-              id={s.slug}
-              className="scroll-mt-28 rounded-3xl bg-card border border-border/70 p-7 md:p-8 hover:shadow-[var(--shadow-luxe)] transition-shadow"
+              to="/services/$slug"
+              params={{ slug: s.slug }}
+              aria-label={`${s.title} — ${s.short}`}
+              className="group flex flex-col rounded-3xl overflow-hidden bg-card border border-border/70 hover:shadow-[var(--shadow-luxe)] hover:-translate-y-1 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
             >
-              <div className="flex items-start gap-5">
-                <div className="grid place-items-center w-14 h-14 rounded-2xl bg-gradient-to-br from-primary to-[oklch(0.35_0.08_258)] text-primary-foreground shrink-0">
-                  <s.icon className="w-6 h-6" aria-hidden="true" />
-                </div>
-                <div className="min-w-0">
-                  <h2 className="font-display font-semibold text-xl text-primary">{s.title}</h2>
-                  <p className="text-sm text-gold font-medium mt-0.5">{s.short}</p>
-                  <p className="mt-3 text-sm md:text-base text-muted-foreground leading-relaxed">
-                    {s.description}
-                  </p>
-                  <ul className="mt-4 grid grid-cols-2 gap-2 text-sm text-foreground/85">
-                    <li className="flex items-center gap-2">
-                      <CheckCircle2 className="w-4 h-4 text-gold" aria-hidden="true" /> Expert consultant
-                    </li>
-                    <li className="flex items-center gap-2">
-                      <CheckCircle2 className="w-4 h-4 text-gold" aria-hidden="true" /> 24/7 support
-                    </li>
-                  </ul>
-                  <div className="mt-5">
-                    <Link to="/contact" className="text-sm font-semibold text-cta hover:underline inline-flex items-center gap-1">
-                      Request a quote <ArrowRight className="w-3.5 h-3.5" />
-                    </Link>
-                  </div>
-                </div>
+              <div className="relative overflow-hidden">
+                <img
+                  src={s.image}
+                  alt={s.imageAlt}
+                  loading="lazy"
+                  width={1280}
+                  height={800}
+                  className="w-full aspect-[16/10] object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+                <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/60 to-transparent" />
+                <span className="absolute top-4 left-4 grid place-items-center w-11 h-11 rounded-2xl bg-primary/90 backdrop-blur text-primary-foreground">
+                  <s.icon className="w-5 h-5" aria-hidden="true" />
+                </span>
               </div>
-            </article>
+              <div className="flex flex-col flex-1 p-6">
+                <h2 className="font-display font-semibold text-lg text-primary">{s.title}</h2>
+                <p className="text-sm text-gold font-medium mt-0.5">{s.short}</p>
+                <p className="mt-3 text-sm text-muted-foreground leading-relaxed line-clamp-3">
+                  {s.description}
+                </p>
+                <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-xs text-foreground/75">
+                  <li className="flex items-center gap-1.5">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-gold" aria-hidden="true" /> Expert consultant
+                  </li>
+                  <li className="flex items-center gap-1.5">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-gold" aria-hidden="true" /> 24/7 support
+                  </li>
+                </ul>
+                <span className="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-cta">
+                  Explore {s.title}
+                  <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
+                </span>
+              </div>
+            </Link>
           ))}
         </div>
       </section>
+
 
       <section className="py-16 md:py-24 bg-surface">
         <div className="container-luxe text-center max-w-2xl">
