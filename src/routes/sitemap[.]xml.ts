@@ -1,6 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
 import { DESTINATIONS } from "@/lib/destinations";
+import { SERVICES } from "@/lib/services";
+
 
 const BASE_URL = "https://chomatravels.com";
 
@@ -38,7 +40,24 @@ export const Route = createFileRoute("/sitemap.xml")({
               caption: `${d.name} — ${d.tagline}`,
             })),
           },
-          { path: "/services", changefreq: "monthly", priority: "0.9", lastmod: today },
+          {
+            path: "/services",
+            changefreq: "monthly",
+            priority: "0.9",
+            lastmod: today,
+            images: SERVICES.map((s) => ({
+              loc: `${BASE_URL}${s.image}`,
+              caption: `${s.title} — ${s.short}`,
+            })),
+          },
+          ...SERVICES.map((s) => ({
+            path: `/services/${s.slug}`,
+            changefreq: "monthly" as const,
+            priority: "0.8",
+            lastmod: today,
+            images: [{ loc: `${BASE_URL}${s.image}`, caption: s.imageAlt }],
+          })),
+
           {
             path: "/safaris",
             changefreq: "weekly",
