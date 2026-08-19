@@ -47,7 +47,7 @@ export const Route = createFileRoute("/services")({
               serviceType: s.short,
               provider: { "@id": "https://chomatravels.com/#organization" },
               areaServed: "Worldwide",
-              url: `${BASE}/services`,
+              url: `${BASE}/services/${s.slug}`,
             },
           })),
         }),

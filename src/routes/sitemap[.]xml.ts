@@ -1,6 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
 import { DESTINATIONS } from "@/lib/destinations";
+import { SERVICES } from "@/lib/services";
+
 
 const BASE_URL = "https://chomatravels.com";
 
