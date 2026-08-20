@@ -10,7 +10,7 @@ const TITLE = "Travel Services in Uganda — Flights, Visas & Safaris";
 const DESC =
   "Flight bookings, Entebbe airport transfers, visa help, travel insurance, hotel reservations, corporate travel and Uganda safaris from Kampala.";
 
-export const Route = createFileRoute("/services")({
+export const Route = createFileRoute("/services/")({
   head: () => ({
     meta: [
       { title: TITLE },
