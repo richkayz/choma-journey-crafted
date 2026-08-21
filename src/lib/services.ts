@@ -64,7 +64,7 @@ export const SERVICES: Service[] = [
     icon: Plane,
     emoji: "✈️",
     image: imgFlights,
-    imageAlt: "Boarding pass held at an airport terminal window with an aircraft at golden hour",
+    imageAlt: "Aircraft wing above a bright bank of clouds during a long-haul flight",
     story: [
       "It usually starts with one line in a WhatsApp message: “I need to be in Dubai on the 14th.” Within minutes our ticketing desk is comparing live fares across 500+ airlines, checking baggage rules, transit visas and connection times that actually work.",
       "You get two or three clear options — not a wall of confusing codes. We hold the seat, issue the ticket, and stay with you through check-in, changes and re-routing if plans move.",
@@ -95,7 +95,7 @@ export const SERVICES: Service[] = [
     icon: Car,
     emoji: "🚗",
     image: imgTransfers,
-    imageAlt: "Chauffeur holding open the door of a black SUV outside an airport arrivals terminal",
+    imageAlt: "Travellers walking through a busy international airport arrivals hall with luggage",
     story: [
       "Landing at Entebbe after 14 hours in the air is not the moment to negotiate with a stranger in the car park. Our driver is already there — name board up, engine cool, water in the door.",
       "From there it's a clean, air-conditioned ride to Kampala, Jinja, Fort Portal or your lodge. Need a car for the whole stay? Take a chauffeur-driven sedan, a 4x4 for upcountry roads, or a self-drive with full insurance.",
@@ -126,7 +126,7 @@ export const SERVICES: Service[] = [
     icon: FileCheck2,
     emoji: "🛂",
     image: imgVisa,
-    imageAlt: "Passport, visa application forms and a pen on a desk beside a laptop",
+    imageAlt: "Passport and boarding pass laid out ready for an international trip",
     story: [
       "Most visa refusals are not about the traveller — they're about a missing bank statement, a weak cover letter or an itinerary that doesn't add up. We build the file the way the consulate reads it.",
       "Schengen, UK, US, Canada, UAE, Qatar, Turkey, China, Thailand, Malaysia and more: we check your documents line by line, book the appointment, prepare you for the interview and track the outcome with you.",
@@ -157,7 +157,7 @@ export const SERVICES: Service[] = [
     icon: ShieldCheck,
     emoji: "🛡️",
     image: imgInsurance,
-    imageAlt: "Traveller with a backpack and first-aid pouch looking out over mountains",
+    imageAlt: "Traveller with a backpack looking out over a mountain lake",
     story: [
       "A delayed bag, a stomach bug in Bangkok, a cancelled connection — small things become expensive things fast when you're far from home.",
       "We place cover with underwriters that consulates accept and that actually pay: medical and evacuation, baggage, trip cancellation, and add-ons for gorilla trekking, diving and skiing. One page, plain English, sent to your inbox before you fly.",
@@ -188,7 +188,7 @@ export const SERVICES: Service[] = [
     icon: Hotel,
     emoji: "🏨",
     image: imgHotels,
-    imageAlt: "Luxury hotel suite with floor-to-ceiling windows overlooking a city skyline at sunset",
+    imageAlt: "Grand hotel lobby with chandeliers, armchairs and a reception desk",
     story: [
       "The difference between a good trip and a great one is often the address. A hotel two streets closer to the old town. A room facing the sea instead of the car park.",
       "We book from a network of more than two million properties — boutique riads, business hotels, safari lodges, five-star resorts — and we tell you honestly which one fits your budget and your plan.",
@@ -219,7 +219,7 @@ export const SERVICES: Service[] = [
     icon: Compass,
     emoji: "🦁",
     image: imgSafaris,
-    imageAlt: "Safari vehicle on a savannah track with elephants and acacia trees at golden hour",
+    imageAlt: "Solitary elephant grazing on the savannah in Queen Elizabeth National Park, Uganda",
     story: [
       "This is the Uganda we know by heart. Elephants crossing the track at first light in Murchison. Tree-climbing lions in Ishasha. The silence in Bwindi just before a gorilla family appears three metres away.",
       "We design the route, secure the permits early, choose lodges we've slept in ourselves, and send you with guides who can name every bird you'll hear before breakfast.",
@@ -250,7 +250,7 @@ export const SERVICES: Service[] = [
     icon: Globe2,
     emoji: "🌍",
     image: imgHolidays,
-    imageAlt: "Beachfront resort pool framed by palm trees beside a turquoise ocean",
+    imageAlt: "Dubai Marina skyline of high-rise towers seen across the water",
     story: [
       "One price, one itinerary, one team to call. Dubai desert dinners, hot-air balloons over Cappadocia, island hopping in Thailand, spice tours and sandbanks in Zanzibar.",
       "Flights, visas, transfers, hotels and tours are booked as a single trip — so nothing falls between two suppliers while you're 6,000km from home.",
@@ -281,7 +281,7 @@ export const SERVICES: Service[] = [
     icon: Heart,
     emoji: "💕",
     image: imgHoneymoon,
-    imageAlt: "Overwater villa deck at sunset with two loungers, lanterns and rose petals",
+    imageAlt: "Sunset over the Indian Ocean on a Zanzibar beach",
     story: [
       "You've just survived a wedding. The last thing you should be doing is comparing 40 browser tabs.",
       "Tell us your budget and your dream — overwater villa in the Maldives, spice-scented beach house in Zanzibar, infinity pool above Dubai — and we arrange it all, right down to the private dinner on the sand and the flowers waiting in the room.",
@@ -312,7 +312,7 @@ export const SERVICES: Service[] = [
     icon: Ship,
     emoji: "🚢",
     image: imgCruise,
-    imageAlt: "Modern cruise ship sailing past a Mediterranean coastline at golden hour",
+    imageAlt: "Cruise ship moored beside a Mediterranean harbour at golden hour",
     story: [
       "Unpack once, wake up somewhere new. Cruising is the easiest luxury in travel — as long as someone picks the right cabin, the right deck and the right sailing date.",
       "We book Mediterranean, Gulf, Caribbean, Red Sea and Nile itineraries, add the flights and the pre-cruise hotel night, and pre-book the shore excursions that are worth your money.",
@@ -343,7 +343,7 @@ export const SERVICES: Service[] = [
     icon: Map,
     emoji: "🗺️",
     image: imgCustom,
-    imageAlt: "World map, notebook itinerary, camera and coffee on a wooden table",
+    imageAlt: "Compass resting on a printed world map while planning a trip",
     story: [
       "Some trips don't fit a package. Three countries in 16 days. A family with a toddler and a grandparent. A photographer chasing light.",
       "This is where we start with a blank page and your wish list, then build a day-by-day plan that respects your budget, your energy levels and the actual driving times between places.",
@@ -374,7 +374,7 @@ export const SERVICES: Service[] = [
     icon: Briefcase,
     emoji: "💼",
     image: imgCorporate,
-    imageAlt: "Businesswoman walking through a modern airport terminal with a carry-on and phone",
+    imageAlt: "Business travellers walking down an airport boarding bridge with carry-on bags",
     story: [
       "When a board meeting moves, the ticket has to move with it — at 22:00, on a Sunday, without three approval emails.",
       "We run managed travel programmes for NGOs, banks, contractors and startups: negotiated fares, one invoice, policy built in, and a named consultant who knows your CEO prefers the aisle.",
@@ -405,7 +405,7 @@ export const SERVICES: Service[] = [
     icon: Users,
     emoji: "👥",
     image: imgGroup,
-    imageAlt: "Group of travellers with luggage boarding a modern coach outside an airport",
+    imageAlt: "Group of travellers with paddles and life jackets after rafting on the Nile in Uganda",
     story: [
       "Moving 10 people is a plan. Moving 300 is an operation — group fares, rooming lists, dietary needs, visas at different embassies, and one person who loses their passport.",
       "We've handled church pilgrimages, Umrah groups, sales incentives, destination weddings and conference delegations. You get one coordinator, one manifest and one budget you can defend.",
@@ -436,7 +436,7 @@ export const SERVICES: Service[] = [
     icon: GraduationCap,
     emoji: "🎓",
     image: imgEducational,
-    imageAlt: "Students in uniform on an educational tour with a guide at a museum",
+    imageAlt: "Students studying together with notebooks during an educational tour",
     story: [
       "A good school trip is a lesson students remember for 20 years: geography at the Rift Valley escarpment, history in a museum, biology in a wetland.",
       "We plan academic tours for schools and universities with the boring parts done properly — vetted transport, verified accommodation, ratios, consent packs, first aid and a clear emergency chain.",
