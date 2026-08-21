@@ -149,6 +149,19 @@ function ServiceDetailPage() {
                   </li>
                 ))}
               </ul>
+              <div className="mt-10 flex flex-wrap gap-3">
+                <Link to="/contact" className="btn-cta">
+                  {service.ctaLabel} <ArrowRight className="w-4 h-4" />
+                </Link>
+                <a
+                  href={whatsappFor(service.title)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-outline inline-flex items-center gap-2"
+                >
+                  <MessageCircle className="w-4 h-4" aria-hidden="true" /> WhatsApp us
+                </a>
+              </div>
             </div>
             <figure className="rounded-3xl overflow-hidden shadow-[var(--shadow-luxe)]">
               <img
@@ -181,9 +194,28 @@ function ServiceDetailPage() {
                     {step.title}
                   </h3>
                   <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{step.body}</p>
-                </li>
+              </li>
               ))}
             </ol>
+            <div className="mt-10 flex flex-wrap gap-3">
+              <Link to="/contact" className="btn-cta">
+                {service.ctaLabel} <ArrowRight className="w-4 h-4" />
+              </Link>
+              <a
+                href={whatsappFor(service.title)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-outline inline-flex items-center gap-2"
+              >
+                <MessageCircle className="w-4 h-4" aria-hidden="true" /> Chat on WhatsApp
+              </a>
+              <a
+                href={SITE.phoneHref}
+                className="btn-outline inline-flex items-center gap-2"
+              >
+                <Phone className="w-4 h-4" aria-hidden="true" /> {SITE.phone}
+              </a>
+            </div>
           </div>
         </section>
 
