@@ -216,9 +216,12 @@ function Services() {
         />
         <div className="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
           {SERVICES.map((s) => (
-            <div
+            <Link
               key={s.slug}
-              className="card-lift group relative rounded-3xl bg-card border border-border/70 p-6 md:p-7 overflow-hidden"
+              to="/services/$slug"
+              params={{ slug: s.slug }}
+              aria-label={`${s.title} — ${s.short}`}
+              className="card-lift group relative block rounded-3xl bg-card border border-border/70 p-6 md:p-7 overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
             >
               <div className="absolute -top-16 -right-16 w-48 h-48 rounded-full bg-gold/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
               <div className="relative">
@@ -230,14 +233,11 @@ function Services() {
                 <p className="mt-3 text-sm text-muted-foreground leading-relaxed">
                   {s.description}
                 </p>
-                <Link
-                  to="/services"
-                  className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-primary group-hover:text-cta transition-colors"
-                >
+                <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-primary group-hover:text-cta transition-colors">
                   Explore {s.title} <ArrowRight className="w-3.5 h-3.5" />
-                </Link>
+                </span>
               </div>
-            </div>
+            </Link>
           ))}
         </div>
       </div>
