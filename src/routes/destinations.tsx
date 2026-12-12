@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { Breadcrumbs, breadcrumbJsonLd } from "@/components/site/Breadcrumbs";
 import { DESTINATIONS } from "@/lib/destinations";
+import { destinationSchema, tourSchema } from "@/lib/travel-schema";
 
 const REGIONS = ["All", "Uganda", "Africa", "Middle East", "Asia", "Europe"] as const;
 
@@ -43,14 +44,20 @@ export const Route = createFileRoute("/destinations")({
           itemListElement: DESTINATIONS.map((d, i) => ({
             "@type": "ListItem",
             position: i + 1,
-            item: {
-              "@type": "TouristDestination",
-              name: d.name,
-              description: d.tagline,
-              image: `${BASE}${d.image}`,
-              touristType: d.category,
-              url: `${BASE}/destinations`,
-            },
+            item: destinationSchema(d),
+          })),
+        }),
+      },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "ItemList",
+          name: "Choma Travels destination tours",
+          itemListElement: DESTINATIONS.map((d, i) => ({
+            "@type": "ListItem",
+            position: i + 1,
+            item: tourSchema(d, "/destinations"),
           })),
         }),
       },
@@ -139,6 +146,7 @@ function DestinationsPage() {
               {filtered.map((d) => (
                 <article
                   key={d.slug}
+                  id={d.slug}
                   className="card-lift group relative rounded-3xl overflow-hidden bg-card shadow-[var(--shadow-card)]"
                 >
                   <div className="relative aspect-[4/5] overflow-hidden">

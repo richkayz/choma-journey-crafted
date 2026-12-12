@@ -3,6 +3,7 @@ import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { Breadcrumbs, breadcrumbJsonLd } from "@/components/site/Breadcrumbs";
 import { SERVICES } from "@/lib/services";
+import { serviceSchema } from "@/lib/travel-schema";
 
 const BASE = "https://chomatravels.com";
 const URL = `${BASE}/services`;
@@ -40,15 +41,7 @@ export const Route = createFileRoute("/services/")({
           itemListElement: SERVICES.map((s, i) => ({
             "@type": "ListItem",
             position: i + 1,
-            item: {
-              "@type": "Service",
-              name: s.title,
-              description: s.description,
-              serviceType: s.short,
-              provider: { "@id": "https://chomatravels.com/#organization" },
-              areaServed: "Worldwide",
-              url: `${BASE}/services/${s.slug}`,
-            },
+            item: serviceSchema(s),
           })),
         }),
       },

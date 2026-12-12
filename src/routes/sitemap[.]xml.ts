@@ -2,15 +2,12 @@ import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
 import { DESTINATIONS } from "@/lib/destinations";
 import { SERVICES } from "@/lib/services";
-
-
-const BASE_URL = "https://chomatravels.com";
+import { publicUrl } from "@/lib/travel-schema";
 
 interface SitemapEntry {
   path: string;
   changefreq?: "weekly" | "monthly" | "daily" | "yearly";
   priority?: string;
-  lastmod?: string;
   images?: { loc: string; caption?: string }[];
 }
 
@@ -18,15 +15,13 @@ export const Route = createFileRoute("/sitemap.xml")({
   server: {
     handlers: {
       GET: async () => {
-        const today = new Date().toISOString().slice(0, 10);
         const entries: SitemapEntry[] = [
           {
             path: "/",
             changefreq: "weekly",
             priority: "1.0",
-            lastmod: today,
             images: DESTINATIONS.filter((d) => d.featured).map((d) => ({
-              loc: `${BASE_URL}${d.image}`,
+              loc: publicUrl(d.image),
               caption: `${d.name} — ${d.tagline}`,
             })),
           },
@@ -34,9 +29,8 @@ export const Route = createFileRoute("/sitemap.xml")({
             path: "/destinations",
             changefreq: "weekly",
             priority: "0.9",
-            lastmod: today,
             images: DESTINATIONS.map((d) => ({
-              loc: `${BASE_URL}${d.image}`,
+              loc: publicUrl(d.image),
               caption: `${d.name} — ${d.tagline}`,
             })),
           },
@@ -44,9 +38,8 @@ export const Route = createFileRoute("/sitemap.xml")({
             path: "/services",
             changefreq: "monthly",
             priority: "0.9",
-            lastmod: today,
             images: SERVICES.map((s) => ({
-              loc: `${BASE_URL}${s.image}`,
+              loc: publicUrl(s.image),
               caption: `${s.title} — ${s.short}`,
             })),
           },
@@ -54,29 +47,26 @@ export const Route = createFileRoute("/sitemap.xml")({
             path: `/services/${s.slug}`,
             changefreq: "monthly" as const,
             priority: "0.8",
-            lastmod: today,
-            images: [{ loc: `${BASE_URL}${s.image}`, caption: s.imageAlt }],
+            images: [{ loc: publicUrl(s.image), caption: s.imageAlt }],
           })),
 
           {
             path: "/safaris",
             changefreq: "weekly",
             priority: "0.9",
-            lastmod: today,
             images: DESTINATIONS.filter((d) => d.region === "Uganda").map((d) => ({
-              loc: `${BASE_URL}${d.image}`,
+              loc: publicUrl(d.image),
               caption: `${d.name} safari — ${d.tagline}`,
             })),
           },
-          { path: "/about", changefreq: "monthly", priority: "0.7", lastmod: today },
-          { path: "/contact", changefreq: "monthly", priority: "0.8", lastmod: today },
+          { path: "/about", changefreq: "monthly", priority: "0.7" },
+          { path: "/contact", changefreq: "monthly", priority: "0.8" },
         ];
 
         const urls = entries.map((e) => {
           const lines = [
             `  <url>`,
-            `    <loc>${BASE_URL}${e.path}</loc>`,
-            e.lastmod ? `    <lastmod>${e.lastmod}</lastmod>` : null,
+            `    <loc>${escapeXml(publicUrl(e.path))}</loc>`,
             e.changefreq ? `    <changefreq>${e.changefreq}</changefreq>` : null,
             e.priority ? `    <priority>${e.priority}</priority>` : null,
           ];
@@ -84,7 +74,7 @@ export const Route = createFileRoute("/sitemap.xml")({
             for (const img of e.images) {
               lines.push(
                 `    <image:image>`,
-                `      <image:loc>${img.loc}</image:loc>`,
+                `      <image:loc>${escapeXml(img.loc)}</image:loc>`,
                 img.caption
                   ? `      <image:caption>${escapeXml(img.caption)}</image:caption>`
                   : null,

@@ -4,6 +4,7 @@ import { SiteLayout } from "@/components/site/SiteLayout";
 import { Breadcrumbs, breadcrumbJsonLd } from "@/components/site/Breadcrumbs";
 import { SERVICES, getService, relatedServices } from "@/lib/services";
 import { SITE } from "@/lib/site";
+import { serviceSchema } from "@/lib/travel-schema";
 
 const BASE = "https://chomatravels.com";
 
@@ -53,13 +54,7 @@ export const Route = createFileRoute("/services/$slug")({
           type: "application/ld+json",
           children: JSON.stringify({
             "@context": "https://schema.org",
-            "@type": "Service",
-            name: s.title,
-            serviceType: s.short,
-            description: s.description,
-            url,
-            areaServed: "Worldwide",
-            provider: { "@id": `${BASE}/#organization` },
+            ...serviceSchema(s),
           }),
         },
       ],

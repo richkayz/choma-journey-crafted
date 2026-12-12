@@ -3,6 +3,7 @@ import { ArrowRight, Binoculars, Camera, Mountain, TentTree } from "lucide-react
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { Breadcrumbs, breadcrumbJsonLd } from "@/components/site/Breadcrumbs";
 import { DESTINATIONS } from "@/lib/destinations";
+import { tourSchema } from "@/lib/travel-schema";
 import heroGorilla from "@/assets/hero-gorilla.jpg";
 
 const BASE = "https://chomatravels.com";
@@ -77,12 +78,7 @@ export const Route = createFileRoute("/safaris")({
           itemListElement: DESTINATIONS.filter((d) => d.region === "Uganda").map((d, i) => ({
             "@type": "ListItem",
             position: i + 1,
-            item: {
-              "@type": "TouristAttraction",
-              name: d.name,
-              description: d.tagline,
-              image: `${BASE}${d.image}`,
-            },
+            item: tourSchema(d, "/safaris"),
           })),
         }),
       },
@@ -155,7 +151,7 @@ function SafarisPage() {
           </h2>
           <div className="mt-10 grid gap-5 md:gap-6 md:grid-cols-2 lg:grid-cols-4">
             {ugandaSafaris.map((d) => (
-              <article key={d.slug} className="card-lift group rounded-3xl overflow-hidden bg-card shadow-[var(--shadow-card)]">
+              <article id={d.slug} key={d.slug} className="card-lift group rounded-3xl overflow-hidden bg-card shadow-[var(--shadow-card)]">
                 <div className="relative aspect-[4/5] overflow-hidden">
                   <img
                     src={d.image}

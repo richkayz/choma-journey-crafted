@@ -10,3 +10,7 @@
 <!-- LOVABLE:END -->
 
 - Use TanStack Router's `ErrorComponentProps` for route error boundaries so their accepted errors stay compatible with router updates.
+- Generate destination, tour, and service JSON-LD through `src/lib/travel-schema.ts` to keep collection pages and service details consistent with visible content.
+- Resolve sitemap and schema image references with `publicUrl` so absolute CDN URLs and relative asset URLs both remain valid.
+- Keep the existing XML sitemap limited to actual public routes, and omit lastmod without authoritative page-specific content timestamps.
+- Run the HTTP search-discovery requirement checks with the dev server running; `TEST_APP_ORIGIN` can target another served instance.
